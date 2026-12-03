@@ -67,11 +67,12 @@ Bench and stacks: see [`bench-setup.md`](bench-setup.md).
   `dataHash`. Descriptor tampering therefore fails, and the free-chunk
   exclusion produced no PL3 effect (treated as PL2-bound).
 - **The radix3 page table is not covered by that HMAC**: it is host-built
-  plaintext in unprotected sysmem, and its 52,704 PTEs are redirection
-  targets for the resume restore. PTE tampering was not tested; it is a PL3
-  parser/copy surface (the FMC consumes the table) whose ceiling depends on
-  whether the FMC or GSP-RM performs the restore write. See
-  [`open-items.md`](open-items.md).
+  plaintext in unprotected sysmem. A PTE swap made before the GSP save is
+  accepted (resume completes); a swap made after the save is rejected by the
+  FMC with `0xa73` (additional info 0), and the guest survives. The simple
+  post-save PTE redirect is closed; only a pre-save redirect of a
+  host-controlled page remains, and it needs the SR encryption/IV semantics.
+  See [`open-items.md`](open-items.md), lab-log `补26`.
 - Resume COT unsigned fields hit an FMC semantic check (`0x89`).
 - Evidence: lab-log `补5`, `补6`; SR sections; bf16 `specs/01_boot-chain.md`.
 
@@ -172,12 +173,12 @@ conclusion.
 | Item | Estimate | Cost | Note |
 |---|---|---|---|
 | C13 FSP message-parser fuzz | ~2–4% | days | Not run: a bad parser state may need a power cycle; the rented card had no remote power-cycle path. |
-| C3 radix3 ELF/manifest structural sweep | 4–7% | 1 day | The only pre-auth parser surface on a plaintext host-built image; VM-only, low card risk. |
+| C3 radix3 ELF/manifest structural sweep | PARTIAL | e_phoff is auth-first (`0xaff`); manifest/other fields untested. |
 | WprMeta crash queue PA | 2–4% | 0.5 day | `sysmemAddrOfCrashReportQueue` points at a host buffer; may leak FMC state or give a fault PC; not a FEAT path by itself. |
 | `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |
 | COT `frtsSysmemSize` | 3–5% | 0.5 day | Only the fixed 1 MiB sysmem FRTS was run; the size is host-set and the FSP is the PL3 consumer. |
 | `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
-| SR radix3 PTE tampering | 4–7% | 1–2 days | The descriptor HMAC does not cover the page table; redirect restored pages. |
+| SR radix3 PTE tampering | PARTIAL | Pre-save swap accepted; post-save swap rejected with FMC `0xa73`; simple redirect closed. |
 | FBDMA (`0x22`) + OFA DMA | — | tested | 2026-12-03: `0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`; closed. |
 | PRC/MNOC knob surface | 1–3% | write untested | Reads work on GB202 (0–43 answer; 44–47 `0x1e3`); no rate knob; writes are persistent-state risk. |
 | INFOROM `0x17` | 1–3% | hours | Correct framing; read-only first; writes are a bricking risk. |

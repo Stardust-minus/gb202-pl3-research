@@ -1,0 +1,21 @@
+[  213.604753] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[  213.607221] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[  216.209867] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 09:32:04 UTC 2026
+[  216.279946] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x129f4d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x129f4e000 argt=2 carve=0x0/0
+[  216.280092] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8c6fca010000
+[  216.360120] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[  216.552623] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  216.552641] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x129f4d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x129f4e000 argt=2 carve=0x0/0
+[  216.552788] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8c6fca010000
+[  216.632843] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[  216.825353] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  216.825368] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x129f4d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x129f4e000 argt=2 carve=0x0/0
+[  217.096645] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  217.096659] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x129f4d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x129f4e000 argt=2 carve=0x0/0
+[  217.367941] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  217.367948] NVRM: GPU0 kgspInitRm_IMPL: Max GSP-RM boot attempts exceeded: 4/4
+[  217.367966] NVRM: GPU0 RmInitAdapter: Cannot initialize GSP firmware RM
+[  217.368398] NVRM: GPU0 iovaspaceDestruct_IMPL: 1 left-over mappings in IOVAS 0x2
+[  217.368409] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x55:2168)
+[  217.369057] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

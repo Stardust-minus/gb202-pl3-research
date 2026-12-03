@@ -35,7 +35,11 @@ are included.
 595.99.02 native matrix case logs (`c13`, `c14`, `c16`, `c18`, `c19_2_0`,
 `c20`, `c20_0x108_0`, `c21_0x4000000_0`, `c22_0x4000000_0`, `c23`, `c24`) and
 the `pmuReservedSize` variants (`c29v0*`). The 595 runner uses the same
-`BF16WprCase`/`BF16WprValLo`/`BF16WprValHi` keys as 580.
+`BF16WprCase`/`BF16WprValLo`/`BF16WprValHi` keys as 580. The 2026-12-03
+SR/C3 probes are `dmesg_srpte1.log` (pre-save PTE swap, resume succeeds),
+`dmesg_srres2.log` (resume print-only control), `dmesg_srres1.log`
+(resume-time swap, FMC `0xa73`), `dmesg_flip1.log` (`rm.elf` byte flip,
+`0xaff`) and `dmesg_phoff80.log` (`e_phoff` mutation, `0xaff`).
 
 ## 615/
 

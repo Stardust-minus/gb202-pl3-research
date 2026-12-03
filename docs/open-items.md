@@ -26,9 +26,17 @@ write: FMC → PL3 (a possible code-injection target in WPR2), GSP-RM → PL2.
 This replaces the earlier "SR free-chunk smuggling" item, which only covered
 the dataHash exclusion.
 
-Experiment: stock suspend/resume control; then swap two PTEs that map
-same-content pages; then redirect one page; watch the resume. A failed resume
-hangs the guest and is recovered by host FLR + `vmup.sh` + stock boot.
+Experiment result (2026-12-03, 595.99.02). A PTE swap made **before** the GSP
+save is accepted: the resume completes (`target=2`, `PM: suspend exit`), which
+shows the page table is host-modifiable and the descriptor HMAC does not
+reject a self-consistent permutation. A swap made **after** the save, in the
+SR-resume boot-args path, is rejected by the FMC with **`error code=0xa73,
+additional info=0`** (`gpuPowerManagementResume: GSP boot failed at resume
+(bootMode 0x1): 0x55`); the guest survives. The simple post-save PTE redirect
+is therefore closed. The only remaining variant is a pre-save redirect of a
+page whose plaintext the host controls, so the GSP saves through the modified
+mapping; it needs control of a saved GSP page plus the SR encryption/IV
+semantics, and is low value. See lab-log `补26`.
 
 ### FBDMA (`NVDM 0x22`) + OFA falcon DMA
 
@@ -115,6 +123,13 @@ stock COT/signature/WprMeta, and record:
 **Falsification.** Every mutation returns `0xaff` at the same latency as a
 byte flip; the bootloader hashes the whole image before touching the ELF
 structure.
+
+**Result (2026-12-03, 595.99.02).** A byte flip in `rm.elf` code (file
+`0x190040`) gives `0xaff` info `0xb`, and changing `e_phoff` (file `0x18f060`,
+`0x40` → `0x80`) gives the **same** `0xaff` info `0xb` at the same ~0.27 s
+after boot-params. The GSP-RM image is authenticated before the ELF header is
+used; the ELF-header pre-auth hypothesis is falsified for this field. The
+manifest and the remaining ELF fields are untested.
 
 **Risk.** VM-only; the failure class is the same as the WprMeta matrix
 (clean `0xaff`/`0xb`, retries, `vmup` between runs). No FSP service is sent,

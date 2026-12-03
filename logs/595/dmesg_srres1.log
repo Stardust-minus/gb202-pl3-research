@@ -1,0 +1,33 @@
+[   63.626017] PM: suspend entry (deep)
+[   63.630210] Filesystems sync: 0.004 seconds
+[   63.636511] Freezing user space processes
+[   63.637714] Freezing user space processes completed (elapsed 0.001 seconds)
+[   63.637718] OOM killer disabled.
+[   63.637719] Freezing remaining freezable tasks
+[   63.638789] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[   63.638801] printk: Suspending console(s) (use no_console_suspend to debug)
+[   63.647585] ata3.00: Check power mode failed (err_mask=0x1)
+[   64.113311] PM: suspend debug: Waiting for 5 second(s).
+[   69.115179] virtio_blk virtio2: 8/0/0 default/read/poll queues
+[   69.115230] virtio_blk virtio3: 8/0/0 default/read/poll queues
+[   69.116620] NVRM: _bf16SrPteResume: BF16SR: resume PTE p0=0x140a69000 p1=0x140a6a000 d0=53b39620/d0b5d7f0 d1=83f6475d/144e2794
+[   69.116625] NVRM: _bf16SrPteResume: BF16SR: resume swapped 0<->1
+[   69.116839] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   69.116841] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   69.116844] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   69.116845] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   69.116846] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   69.116846] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   69.116847] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   69.116847] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   69.116848] NVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x108539000 sz=100 target=2 bBoot=1 bInstSys=0 args=0x105204000 argt=2 carve=0x0/0
+[   69.116883] NVRM: kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8c033c8a8000
+[   69.116990] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   69.116990] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   69.196894] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[   69.236506] NVRM: kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xa73, additional info=0x0
+[   69.236508] NVRM: gpuPowerManagementResume: GSP boot failed at resume (bootMode 0x1): 0x55
+[   69.238347] OOM killer enabled.
+[   69.238349] Restarting tasks ... done.
+[   69.238735] random: crng reseeded on system resumption
+[   69.243345] PM: suspend exit

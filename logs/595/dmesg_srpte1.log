@@ -1,0 +1,42 @@
+[   37.658923] PM: suspend entry (deep)
+[   37.694798] Filesystems sync: 0.035 seconds
+[   37.745778] Freezing user space processes
+[   37.746880] Freezing user space processes completed (elapsed 0.001 seconds)
+[   37.746884] OOM killer disabled.
+[   37.746885] Freezing remaining freezable tasks
+[   37.747880] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[   37.747893] printk: Suspending console(s) (use no_console_suspend to debug)
+[   37.760504] ata3.00: Check power mode failed (err_mask=0x1)
+[   37.761278] NVRM: _bf16SrPteSwap: BF16SR: PTE swap 0<->1 p0=0x14c06a000 p1=0x14c069000
+[   38.219513] PM: suspend debug: Waiting for 5 second(s).
+[   43.221898] virtio_blk virtio2: 8/0/0 default/read/poll queues
+[   43.221911] virtio_blk virtio3: 8/0/0 default/read/poll queues
+[   43.221938] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.221940] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.221943] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.221943] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.221944] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.221944] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.221945] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.221945] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.221946] NVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x140171000 sz=100 target=2 bBoot=1 bInstSys=0 args=0x143dcc000 argt=2 carve=0x0/0
+[   43.222151] NVRM: kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8a6ac2e42f80
+[   43.222904] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.222906] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.302171] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[   43.532654] ata3: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[   43.532842] ata6: SATA link down (SStatus 0 SControl 300)
+[   43.533017] ata5: SATA link down (SStatus 0 SControl 300)
+[   43.533177] ata1: SATA link down (SStatus 0 SControl 300)
+[   43.533215] ata3.00: configured for UDMA/100
+[   43.533448] ata4: SATA link down (SStatus 0 SControl 300)
+[   43.540696] ata2: SATA link down (SStatus 0 SControl 300)
+[   43.681011] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.681013] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.681015] NVRM: kgspBootstrap_GH100: BF16: frtsdiag rc=3f key=0 ksp=ffff8a6ac6d59808 md=0
+[   43.681016] NVRM: nbsiReadRegistryDword: osReadRegistryDword called in Sleep path can cause excessive delays!
+[   43.681016] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ nbsi_osrg.c:107
+[   43.812733] OOM killer enabled.
+[   43.812737] Restarting tasks ... done.
+[   43.813721] random: crng reseeded on system resumption
+[   43.818341] PM: suspend exit

@@ -41,7 +41,8 @@ a path; **UNTESTED**; **PARTIAL**.
 | 补23 | 580 WprMeta/ACR matrix | All bounds present; the older FMC is not looser; CLOSED(−) |
 | 补24 | C20 clean-state scan | No post-hash/pre-consume window; final PL3 software surface closed |
 | Conclusion | Final assessment | No reachable PL3 write path; C13 remains untested (needs sacrificial card) |
-| Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA/OFA closed (`0x22` timeout, `0xbadf4100`); PRC reads work (knobs 0–43); SR PTE redirection untested |
+| Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA/OFA closed (`0x22` timeout, `0xbadf4100`); PRC reads work (knobs 0–43); SR pre-save swap accepted; post-save swap `0xa73` |
+| SR/C3 probes (2026-12-03) | SR radix3 PTE; C3 `rm.elf` structure | pre-save PTE swap accepted; post-save swap rejected with `0xa73`; `e_phoff` mutation `0xaff` |
 
 ## Surface status
 
@@ -54,7 +55,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | CC / SPDM | CLOSED(−) | `0x590` reads 0; SPDM timeout |
 | EMEM channel 4 | CLOSED(−) | PL0 `0xBADF5720`, PL2 `0xBADF5723` |
 | WPR2 host access | CLOSED(−) | `0xBAD0AC00` fill; no load window |
-| SR/resume | PARTIAL | COT re-verify; SRMeta HMAC; radix3 PTE contents untested |
+| SR/resume | PARTIAL | COT re-verify; SRMeta HMAC; pre-save PTE swap accepted; post-save swap rejected with `0xa73` |
 | FMC container / COT | CLOSED(−) | `0x33`/`0x377`/`0x1db`; C20 no window |
 | WprMeta/ACR (580/595/615) | CLOSED(−) | Bounds on all tried fields; exact descSize 0x100 |
 | Cross-version FMC | CLOSED(−) | FSP accepts, version coupling fails |
@@ -66,7 +67,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | 580 WprMeta/ACR matrix | CLOSED(−) | No missing bounds |
 | C20 container race | CLOSED(−) | Atomic verification/consumption |
 | C13 FSP parser fuzz | UNTESTED | Needs sacrificial card / power cycle |
-| C3 radix3 ELF/manifest structure | UNTESTED | Pre-auth parser surface; 4–7% |
+| C3 radix3 ELF/manifest structure | PARTIAL | `e_phoff` is auth-first (`0xaff`); manifest/other fields untested |
 | Crash queue PA | UNTESTED | `sysmemAddrOfCrashReportQueue`; 2–4% |
 | `gspRmDescOffset` page crossing | UNTESTED | 1–3% |
 | COT `frtsSysmemSize` | UNTESTED | Size never varied; 3–5% |

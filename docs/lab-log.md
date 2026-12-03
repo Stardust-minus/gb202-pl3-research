@@ -892,3 +892,17 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **FBDMA/OFA 负结果**：同一 FSP RPC 发 `0x22 [1]` → `GpuRpcTimeout`（无应答）；`0x8443c0=0xbadf4100`；OFA falcon `0x844100` 的 `0x84412c` 读回 `0xbadf4100`，`OfaFalcon` 在 HWCFG 读取处失败。**FBDMA/OFA 线关闭**（至少在这张 GB202 + 当前 FSP 状态）；0x22 在该 FSP 上很可能未实现/被禁用。未尝试任何 WPR2 DMA。
 - **结论**：新增 host-FSP 命令面里，PRC 是真实可用的信息面，但不是 FEAT 路径；FBDMA 是干净负结果。直捣 PL3 的剩余面回到 SR 页表（PTE）/C3/C13。
 - **文件**：`/root/nv/gpu-admin-tools`、`/root/nv/prc_probe.py`、`/root/nv/fbdma_probe.py`；台架现处于 cleanboot 无驱动态。
+
+## 2026-12-03（补26）：SR 页表 PTE + C3 e_phoff——pre-save swap 接受；post-save swap 被 0xa73 拒绝
+
+- **背景**：补25 之后转向 SR radix3 页表（descriptor HMAC 不覆盖 PTE 内容）和 C3 ELF 结构。台架 595.99.02（FMC `0x37000`），源码 `/root/src595`，stock COT；模块按补24 的 Kbuild 坑重建（`make modules` 前删 `kernel-open/{nvidia.ko,nvidia.o,nvidia.mod.*,.nvidia.*.cmd}`）。
+- **SR 机制**：`kgspCreateRadix3` 在 `pSRRadix3Descriptor`（非保护 sysmem，`MEMDESC_FLAGS_ALLOC_IN_UNPROTECTED_MEMORY`）构建 root/L1/L2 + 数据页；PTE 表在 `radix3[2].offset`，数据页从 `radix3[3].offset` 开始（L2 103 页 / 52,704 PTE）。`GspFwSRMeta` 的 HMAC 覆盖 descriptor + `wprMetaHash/heapFreeListHash/dataHash`，不覆盖 PTE 内容。加两个运行时 hook：
+  - `_bf16SrPteSwap`（`kgspPrepareSuspendResumeData_TU102`，GSP save 之前）—— key `BF16SrPteSwap=1`，交换 PTE0/PTE1。
+  - `_bf16SrPteResume`（`kgspSetupGspFmcArgs_GH100` 的 `KGSP_BOOT_MODE_SR_RESUME` 分支，GSP save 之后、COT 之前）—— key `BF16SrPteResume`；`=2` 只打印 PTE/数据头，`=1` 交换 PTE0/PTE1。
+- **pre-save swap（接受）**：`BF16SrPteSwap=1`；dmesg `BF16SR: PTE swap 0<->1 p0=0x14c06a000 p1=0x14c069000`；resume `target=2`，`PM: suspend exit`，**成功**。页表在 save 前可由 host 改，descriptor HMAC 不拒绝这种自洽置换；但 GSP 按改后映射 save，所以只是“自洽重映射”，不是攻击。
+- **resume 打印控制**：`BF16SrPteResume=2`；`resume PTE p0=0x13fa69000 p1=0x13fa6a000 d0=b988f4a7/006bf69b d1=cbcc016d/9e6ea932`；两页非零且不同；resume 成功。
+- **resume-time swap（拒绝）**：`BF16SrPteResume=1`；`resume swapped 0<->1`；FMC 报 **`error code=0xa73, additional info=0x0`**，`gpuPowerManagementResume: GSP boot failed at resume (bootMode 0x1): 0x55`；`PM: suspend exit`，**guest 存活，无 hang**。GSP save/HMAC 之后再改 PTE，FMC 拒绝（0xa73，新错误码）；不管是显式页表校验还是状态 hash/语义检查，简单的 post-save PTE redirect 不成立。
+- **SR 结论**：pre-save 自洽置换接受；post-save 置换被 0xa73 拒绝；**简单 PTE redirect 关闭**。仅剩“pre-save 把受控数据页 redirect 到目标 VA、让 GSP 按改后映射 save”的变体——需要控制 GSP 页的明文 + 搞清 SR 加密/IV 语义，难度高、价值低；暂不追。
+- **C3 e_phoff**：595 `rm.elf` 在 file `0x18f040`，`e_phoff`@`0x18f060`；stock `0x40`→`0x80`。控制：`rm.elf` 代码内一字节 flip@`0x190040` → `0xaff info 0xb`（BOOTPARAMS 后 ~0.27 s）；`e_phoff=0x80` → 同样 `0xaff info 0xb`、同样时序。GSP-RM image 先认证/哈希，ELF header 结构在认证前不被消费；C3 的 ELF-header pre-auth 假设在该字段上被否证。manifest/其他结构字段仍未测。
+- **台架**：suspend/resume 后 9p 会 hang（`ls /mnt/hostnv` D 态），两次用 host `cleanboot.sh` 恢复；后续脚本走 ssh stdin 或 `/tmp`，不要依赖 9p。0xa73 的 resume 失败不 hang，guest 可继续。
+- **日志**：`logs/595/dmesg_srpte1.log`、`dmesg_srres2.log`、`dmesg_srres1.log`、`dmesg_flip1.log`、`dmesg_phoff80.log`；patch 脚本 `tools/driver-patches/apply/patch595_srpte.py` / `patch595_srresume.py`。
