@@ -1,0 +1,26 @@
+# License
+
+This repository has a split license, mirroring the bf16 repository it builds
+on.
+
+## Documentation
+
+The `README.md`, `docs/`, `reports/` and `logs/` directories are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Full text: `LICENSES/CC-BY-4.0.txt`.
+
+## Tool source
+
+Source under `tools/` and `harness/` is MIT.
+Full text: `LICENSES/MIT.txt`.
+
+## Third-party submodule
+
+`external/bf16` is a git submodule pointing at
+`https://github.com/shuttie/bf16-unlock-blackwell-research`. It is third-party
+work and keeps its own split license (documentation CC BY 4.0; tool sources
+MIT, with some GPL-2.0-only directories). Nothing from that repository is
+relicensed here.
+
+No NVIDIA firmware, driver binary, vBIOS image or decompiled firmware is
+distributed in this repository.

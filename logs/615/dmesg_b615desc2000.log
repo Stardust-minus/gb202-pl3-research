@@ -1,0 +1,30 @@
+[    8.659877] nvidia: loading out-of-tree module taints kernel.
+[    8.659886] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    8.695262] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    8.697859] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   11.386830] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.386836] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1033dc000 target=1
+[   11.386837] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   11.435114] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   11.435128] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.435129] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1033dc000 target=1
+[   11.435129] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   11.483155] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   11.483166] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.483167] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1033dc000 target=1
+[   11.483168] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   11.530232] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   11.530243] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.530244] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1033dc000 target=1
+[   11.530244] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   11.578281] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   11.578286] NVRM: GPU0 kgspInitRm_IMPL: Max GSP-RM boot attempts exceeded: 4/4
+[   11.578299] NVRM: GPU0 RmInitAdapter: Cannot initialize GSP firmware RM
+[   11.578680] NVRM: GPU0 iovaspaceDestruct_IMPL: 2 left-over mappings in IOVAS 0x2
+[   11.578693] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x55:2130)
+[   11.579376] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0
+[   11.581149] NVRM: GPU 0000:00:02.0 init failed during probe (ret=-5).
+[   11.581240] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  615.78.08  Release Build  (root@bf16vm)  Thu Dec  3 09:03:58 UTC 2026
+[   11.585733] NVRM: GPU 0000:00:02.0: GPU failed probe-time init, open returning -EIO
+BAR0 0014dc = 12000824

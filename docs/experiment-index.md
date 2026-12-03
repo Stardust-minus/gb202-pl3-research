@@ -1,0 +1,78 @@
+# Experiment index
+
+Structured index of the work recorded in [`lab-log.md`](lab-log.md) (Chinese,
+chronological). The lab log is the source of truth; this page maps rounds to
+surfaces and results.
+
+Status legend: **CLOSED(−)** negative; **CLOSED(+)** positive capability, not
+a path; **UNTESTED**; **PARTIAL**.
+
+## Rounds
+
+| Round | Focus | Key result |
+|---|---|---|
+| Bench setup | VFIO guest, three driver/firmware stacks, unsigned modules | 580.173.02 / 595.99.02 / 615.78.08 all boot in the guest; 620.73.04 partially (FSP is ROM) |
+| Second signature buffer | `BF16_SIGBUF` allocation/pointer experiments | Pointer, allocation size and segment position are all host-set; no extra boundary assumption; CLOSED(−) |
+| Radix3 TOCTOU (2026-12-03/04) | Byte-flip race on the GSP-RM radix3 image | Auth window hit at ~136 ms; execution copy is earlier; host-reachable flips cannot change the executed image; CLOSED(−) |
+| FMC container race (early) | COT/container timing, dirty states | Establish the FMC boot timeline, FSP error codes and recovery requirements |
+| SR / resume (C01 line) | SRMeta, radix3 state, plaintext-image route | SR re-verifies hashes; SRMeta HMAC; WPR2 not host-writable; CLOSED(−) |
+| WPR2 direct touch (L0) | Host reads/writes of WPR2 and boot region | `0xBAD0AC00` fill; arm/teardown model; no load window; CLOSED(−) |
+| 补2 | Resume COT re-verification; build pitfalls | FMC re-verifies on resume; Kbuild truncation pitfall documented |
+| 补3 | Strategy review | Ranked the remaining surfaces and their probabilities |
+| 补4 | Error-state WPR2 | Armed after failure, wiped at teardown; no host load window; CLOSED(−) |
+| 补5 | Resume COT unsigned fields | FMC semantic check, new code `0x89` |
+| 补6 | Same-key cross-version FMC replay | FSP accepts the FMC; FMC/GSP-RM coupling fails (`0x841`/`0xaff` / panic); CLOSED(−) |
+| 补7 | 595 native stack + WprMeta matrix | Every field tried is strictly checked; `bInstInSysMode` no effect; CLOSED(−) |
+| 补8 | 615 native stack | New ucodes split; used for the 615 ABI work |
+| 补9 | PCI PBI and PLM | PBI has a capability block but no service; PLM is PL0-write-immune; CLOSED(−) |
+| 补10 | Stage summary | Closed/open lists and probability revision |
+| 补11 | PMU/engine agent | No direct PL3; adds `bInstInSysMode`, `pmuReservedSize`, NVUCODES leads |
+| 补12 | Status card | Bench assets, closed/open surfaces, next-step order |
+| 补13 | SMBPBI, CC, ACR parameters | SMBPBI no response; CC negative; ACR fields mapped |
+| 补14 | Guest-triggered FLR | No WPR2 residue readable; CLOSED(−) |
+| 补15 | Prior-art sweep | SR HMAC; C42 false; BootROM path closed; probability revised down |
+| 补16 | Remaining-surface deep rescan | New list: EMEM ch4, FMC header race, `frtsSysmemSize`, crash queue, 615 fields |
+| 补17 | EMEM channel 4 (PMU/SOE) | PL0/PL2 side firewalls; no data path; CLOSED(−) |
+| 补18 | 615 surface sweep | ICU/scrub/magic/size/DMEM log all negative; 620 cannot change the ROM FSP |
+| 补19 | Forced sysmem FRTS | FSP copies the card's vBIOS/GFWI image into host-writable sysmem (~22 ms) |
+| 补20 | FRTS timing and dirty state | ~22 ms write, GSP-RM ready ~0.8 s later; forced-sysmem path has side effects |
+| 补21 | FRTS tamper / vBIOS line | Skip-clear causes host UAF/GPF; tamper evidence not clean; line closed |
+| 补22 | Dirty-state correction | The GPU was not wedged; a stock boot recovers; no power cycle needed |
+| 补23 | 580 WprMeta/ACR matrix | All bounds present; the older FMC is not looser; CLOSED(−) |
+| 补24 | C20 clean-state scan | No post-hash/pre-consume window; final PL3 software surface closed |
+| Conclusion | Final assessment | No reachable PL3 write path; C13 remains untested (needs sacrificial card) |
+
+## Surface status
+
+| Surface | Status | Evidence / note |
+|---|---|---|
+| Host PL0 register writes | CLOSED(−) | FEAT/PLM/SS do not change; PLM write mask shows PL3 ownership |
+| GSP-RM PL2 register writes | CLOSED(−) | Same hardware gate |
+| PCI PBI postbox | CLOSED(−) | Capability present, no service |
+| SMBPBI (host + NVDM 0x18) | CLOSED(−) | No host SMBus; FSP does not answer |
+| CC / SPDM | CLOSED(−) | `0x590` reads 0; SPDM timeout |
+| EMEM channel 4 | CLOSED(−) | PL0 `0xBADF5720`, PL2 `0xBADF5723` |
+| WPR2 host access | CLOSED(−) | `0xBAD0AC00` fill; no load window |
+| SR/resume | CLOSED(−) | COT re-verify; SRMeta HMAC |
+| FMC container / COT | CLOSED(−) | `0x33`/`0x377`/`0x1db`; C20 no window |
+| WprMeta/ACR (580/595/615) | CLOSED(−) | Bounds on all tried fields; exact descSize 0x100 |
+| Cross-version FMC | CLOSED(−) | FSP accepts, version coupling fails |
+| FSP services | CLOSED(−) | CAPS sub 0x20 only; others silent/error |
+| vBIOS/FRTS sysmem image | CLOSED(−) | Consumer at most GSP-RM; C42 false |
+| PMU/engines/SEC2 | CLOSED(−) | Firewalled/empty; no Falcon |
+| 615 FMC ABI | CLOSED(−) | magic/size/ICU/scrub/paging negative |
+| 620 stack | CLOSED(−) | FSP/GSP ROM immutable |
+| 580 WprMeta/ACR matrix | CLOSED(−) | No missing bounds |
+| C20 container race | CLOSED(−) | Atomic verification/consumption |
+| C13 FSP parser fuzz | UNTESTED | Needs sacrificial card / power cycle |
+| C3 radix3 ELF/manifest structure | UNTESTED | Pre-auth parser surface; 4–7% |
+| Crash queue PA | UNTESTED | `sysmemAddrOfCrashReportQueue`; 2–4% |
+| `gspRmDescOffset` page crossing | UNTESTED | 1–3% |
+| COT `frtsSysmemSize` | UNTESTED | Size never varied; 3–5% |
+| `sizeOfBootloader` boundary | PARTIAL | 0x100000 → `0xb`; 16–256 MiB not swept |
+| SR free-chunk smuggling | UNTESTED | Free chunks excluded from HMAC; likely PL2 |
+| 620 flags / SEC2 side-load | UNTESTED | PL2; 1–3% |
+| UEFI variables | UNTESTED | Host side; 2–4% |
+
+See [`results.md`](results.md) for the detailed evidence and
+[`open-items.md`](open-items.md) for the untested items.

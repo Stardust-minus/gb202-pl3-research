@@ -1,0 +1,17 @@
+[    9.735932] nvidia: loading out-of-tree module taints kernel.
+[    9.735942] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    9.768315] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    9.770442] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   12.370633] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 08:18:00 UTC 2026
+[   12.440807] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=29 val=0x0 wm=1
+[   12.440812] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x1290e3000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x1290e4000 argt=2 carve=0x0/0
+[   12.888978] NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid argument to call [NV_ERR_INVALID_ARGUMENT] (0x0000001F) returned from RPC_HDR->rpc_result @ kernel_gsp.c:6112
+[   12.888987] NVRM: GPU0 nvAssertOkFailedNoLog: Assertion failed: Invalid argument to call [NV_ERR_INVALID_ARGUMENT] (0x0000001F) returned from kgspWaitForRmInitDone(pGpu, pKernelGsp) @ kernel_gsp_gh100.c:1169
+[   12.889001] NVRM: GPU0 _kgspBootGspRm: unexpected WPR2 already up, cannot proceed with booting GSP
+[   12.889002] NVRM: GPU0 _kgspBootGspRm: (the GPU is likely in a bad state and may need to be reset)
+[   12.889018] NVRM: GPU0 RmInitAdapter: Cannot initialize GSP firmware RM
+[   12.889353] NVRM: GPU0 iovaspaceDestruct_IMPL: 1 left-over mappings in IOVAS 0x2
+[   12.889364] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x40:2168)
+[   12.889886] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0
+BAR0 0014dc = 00000000

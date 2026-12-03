@@ -1,0 +1,12 @@
+--- a/src/nvidia/src/kernel/gpu/fsp/arch/hopper/kern_fsp_gh100.c
++++ b/src/nvidia/src/kernel/gpu/fsp/arch/hopper/kern_fsp_gh100.c
+@@ -1375,7 +1375,8 @@
+     pKernelFsp->pCotPayload->size = sizeof(NVDM_PAYLOAD_COT);
+ 
+     // Set up sysmem for FRTS copy
+-    if (!pKernelFsp->getProperty(pKernelFsp, PDB_PROP_KFSP_DISABLE_FRTS_SYSMEM))
++    if (((osReadRegistryDword(pGpu, "BF16FrtsSys", &data) == NV_OK) && (data == 1)) ||
++        !pKernelFsp->getProperty(pKernelFsp, PDB_PROP_KFSP_DISABLE_FRTS_SYSMEM))
+     {
+         NvU64 flags = MEMDESC_FLAGS_NONE;
+ 

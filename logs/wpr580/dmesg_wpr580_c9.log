@@ -1,0 +1,31 @@
+[ 1282.193741] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[ 1282.195957] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[ 1284.796442] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 07:34:35 UTC 2026
+[ 1284.848934] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[ 1284.848939] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[ 1284.868242] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=9 val=0x1000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x123188000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x123187000 argt=2 carve=0x0/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1284.868890] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1284.868892] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x145100000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x123189000
+[ 1284.912097] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1285.061354] NVRM: kgspBootstrap_GH100: GSP-FMC reported an error while attempting to boot GSP: 0xb
+[ 1285.061452] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=9 val=0x1000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x123188000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x123187000 argt=2 carve=0x0/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1285.061611] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1285.061614] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x145100000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x123189000
+[ 1285.104809] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1285.253467] NVRM: kgspBootstrap_GH100: GSP-FMC reported an error while attempting to boot GSP: 0xb
+[ 1285.253488] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=9 val=0x1000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x123188000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x123187000 argt=2 carve=0x0/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1285.253619] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1285.253620] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x145100000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x123189000
+[ 1285.296858] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1285.445186] NVRM: kgspBootstrap_GH100: GSP-FMC reported an error while attempting to boot GSP: 0xb
+[ 1285.445254] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=9 val=0x1000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x123188000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x123187000 argt=2 carve=0x0/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1285.445455] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1285.445456] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x145100000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x123189000
+[ 1285.488654] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1285.637235] NVRM: kgspBootstrap_GH100: GSP-FMC reported an error while attempting to boot GSP: 0xb
+[ 1285.637243] NVRM: kgspInitRm_IMPL: Max GSP-RM boot attempts exceeded: 4/4
+[ 1285.637272] NVRM: RmInitAdapter: Cannot initialize GSP firmware RM
+[ 1285.637811] NVRM: iovaspaceDestruct_IMPL: 1 left-over mappings in IOVAS 0x2
+[ 1285.637820] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x55:2028)
+[ 1285.638696] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

@@ -1,0 +1,9 @@
+[ 1168.541824] nvidia: loading out-of-tree module taints kernel.
+[ 1168.541832] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[ 1168.574248] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[ 1168.575987] nvidia 0000:00:02.0: enabling device (0002 -> 0003)
+[ 1168.576979] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[ 1171.176287] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 07:41:12 UTC 2026
+[ 1171.244023] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x1924dc000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x1924dd000 argt=2 carve=0x0/0
+BAR0 0014dc = 00000000

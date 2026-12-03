@@ -1,0 +1,12 @@
+[    7.510264] nvidia: loading out-of-tree module taints kernel.
+[    7.510271] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    7.543369] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    7.545562] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   10.157876] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 09:15:28 UTC 2026
+[   10.226676] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x125414000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x125415000 argt=2 carve=0x0/0
+[   11.031194] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=0 key=1 ksp=ffff8af7c63aa808 md=ffff8af7c9d33808
+[   11.031207] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS sysmem nz=3090/4096 hash=ff31b4558756423c
+[   11.031210] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS d0-15: 49574647 00000001 00000028 00000017 00000000 00000100 0000008c 00000044 00002700 0006fe00 00000000 00000000 00000000 00000000 00000000 00000000
+[   11.031212] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS d16-31: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+BAR0 0014dc = 00000000

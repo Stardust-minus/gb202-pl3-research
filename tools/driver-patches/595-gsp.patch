@@ -1,0 +1,207 @@
+--- a/src/nvidia/src/kernel/gpu/gsp/arch/hopper/kernel_gsp_gh100.c
++++ b/src/nvidia/src/kernel/gpu/gsp/arch/hopper/kernel_gsp_gh100.c
+@@ -49,6 +49,55 @@
+ 
+ #include "gpu/nvlink/kernel_nvlink.h"
+ 
++extern struct task_struct *kthread_create_on_node(int (*threadfn)(void *data),
++                                                  void *data, int node,
++                                                  const char namefmt[], ...);
++extern int wake_up_process(struct task_struct *p);
++static struct task_struct *bf16_pkrun(int (*fn)(void *), void *arg)
++{
++    struct task_struct *t = kthread_create_on_node(fn, arg, -1, "bf16probe");
++    if ((unsigned long)t > 0xfffffffffffff000UL) return t;
++    wake_up_process(t);
++    return t;
++}
++struct bf16_frts_arg { OBJGPU *pGpu; KernelFsp *pFsp; };
++static struct bf16_frts_arg bf16_frts_arg;
++static struct task_struct *bf16_frts_thr;
++static int bf16_frts_launches;
++static int bf16_frts_fn(void *data)
++{
++    struct bf16_frts_arg *a = (struct bf16_frts_arg *)data;
++    NvU8 *va;
++    NvU32 *dw;
++    osDelayUs(80000);
++    if (a->pFsp == NULL || a->pFsp->pSysmemFrtsMemdesc == NULL)
++    {
++        NV_PRINTF(LEVEL_ERROR, "BF16: FRTS delayprobe skip (no memdesc)\n");
++        return 0;
++    }
++    va = (NvU8 *)memdescGetKernelMapping(a->pFsp->pSysmemFrtsMemdesc);
++    if (va == NULL)
++    {
++        NV_PRINTF(LEVEL_ERROR, "BF16: FRTS delayprobe skip (no mapping)\n");
++        return 0;
++    }
++    if (!(va[0] == 'G' && va[1] == 'F' && va[2] == 'W' && va[3] == 'I'))
++    {
++        NV_PRINTF(LEVEL_ERROR, "BF16: FRTS delayprobe no GFWI (%02x %02x %02x %02x)\n",
++                  va[0], va[1], va[2], va[3]);
++        return 0;
++    }
++    dw = (NvU32 *)va;
++    dw[0x80000 / 4] = 0xBF16BEEFu;
++    dw[0x80004 / 4] = 80000u;
++    va[0x3439] = '7';
++    dw[0x80008 / 4] = 0xBF16A55Au;
++    dw[0x8000c / 4] = (NvU32)va[0x3439];
++    NV_PRINTF(LEVEL_ERROR, "BF16: FRTS delayprobe tampered 0x3439 -> %02x ver=%02x\n",
++              va[0x3439], va[0x3431]);
++    return 0;
++}
++
+ #define RISCV_BR_ADDR_ALIGNMENT                 (8)
+ 
+ const char*
+@@ -467,6 +516,79 @@
+     pGspFmcBootParams->gspRmParams.bootArgsOffset = memdescGetPhysAddr(pKernelGsp->pLibosInitArgumentsDescriptor, AT_GPU, 0);
+     pGspFmcBootParams->gspRmParams.target = _kgspMemdescToDmaTarget(pKernelGsp->pLibosInitArgumentsDescriptor);
+ 
++    /* BF16: runtime WprMeta / boot-params mutation harness (port of 580) */
++    {
++        extern NV_STATUS osReadRegistryDword(OBJGPU *, const char *, NvU32 *);
++        static NvU32 bf16WprCalls = 0;
++        NvU32 bf16Case = 0, bf16Lo = 0, bf16Hi = 0, bf16Once = 0;
++        (void)osReadRegistryDword(pGpu, "BF16WprCase", &bf16Case);
++        (void)osReadRegistryDword(pGpu, "BF16WprValLo", &bf16Lo);
++        (void)osReadRegistryDword(pGpu, "BF16WprValHi", &bf16Hi);
++        (void)osReadRegistryDword(pGpu, "BF16WprOnce", &bf16Once);
++        bf16WprCalls++;
++        if ((bf16Case != 0) && ((bf16Once == 0) || (bf16WprCalls == 1)))
++        {
++            NvU64 bf16Val = ((NvU64)bf16Hi << 32) | (NvU64)bf16Lo;
++            GspFwWprMeta *wm = pKernelGsp->pWprMeta;
++            if (wm != NULL)
++            {
++                switch (bf16Case)
++                {
++                case 1: wm->magic = bf16Val; break;
++                case 2: wm->revision = bf16Val; break;
++                case 3: wm->verified = bf16Val; break;
++                case 4: wm->fbSize = bf16Val; break;
++                case 5: wm->frtsSize = bf16Val; break;
++                case 6: wm->gspFwHeapSize = bf16Val; break;
++                case 7: wm->nonWprHeapSize = bf16Val; break;
++                case 8: wm->sizeOfBootloader = bf16Val; break;
++                case 9: wm->sysmemAddrOfBootloader = bf16Val; break;
++                case 10: wm->bootloaderCodeOffset = bf16Val; break;
++                case 11: wm->bootloaderDataOffset = bf16Val; break;
++                case 12: wm->bootloaderManifestOffset = bf16Val; break;
++                case 13: wm->sysmemAddrOfSignature = bf16Val; break;
++                case 14: wm->sizeOfSignature = bf16Val; break;
++                case 15: wm->sysmemAddrOfRadix3Elf = bf16Val; break;
++                case 16: wm->sizeOfRadix3Elf = bf16Val; break;
++                case 17: wm->sysmemAddrOfSignature += bf16Val; break;
++                case 18: wm->sysmemAddrOfRadix3Elf += bf16Val; break;
++                case 19: pGspFmcBootParams->bootGspRmParams.target = (GSP_DMA_TARGET)bf16Val; break;
++                case 20: pGspFmcBootParams->bootGspRmParams.gspRmDescSize = (NvU32)bf16Val; break;
++                case 21: pGspFmcBootParams->bootGspRmParams.wprCarveoutOffset = bf16Val; break;
++                case 22: pGspFmcBootParams->bootGspRmParams.wprCarveoutSize = (NvU32)bf16Val; break;
++                case 23: pGspFmcBootParams->bootGspRmParams.bIsGspRmBoot = (NvBool)bf16Val; break;
++                case 24: pGspFmcBootParams->bootGspRmParams.bInstInSysMode = (NvBool)bf16Val; break;
++                case 25: pGspFmcBootParams->gspRmParams.target = (GSP_DMA_TARGET)bf16Val; break;
++                case 26: pGspFmcBootParams->gspRmParams.bootArgsOffset = bf16Val; break;
++                case 27: pGspFmcBootParams->initParams.regkeys = (NvU32)bf16Val; break;
++                case 28: pGspFmcBootParams->gspRmMemParams.flushSysmemAddrValLo = (NvU32)bf16Val;
++                         pGspFmcBootParams->gspRmMemParams.flushSysmemAddrValHi = (NvU32)(bf16Val >> 32); break;
++                case 29: wm->pmuReservedSize = (NvU32)bf16Val; break;
++                default: break;
++                }
++            }
++            NV_PRINTF(LEVEL_ERROR, "BF16: WPR RT case=%u val=0x%llx wm=%d\n",
++                bf16Case, (unsigned long long)bf16Val, pKernelGsp->pWprMeta != NULL);
++        }
++    }
++    NV_PRINTF(LEVEL_ERROR, "BF16: BOOTPARAMS regkeys=%x desc=0x%llx sz=%x target=%u bBoot=%u bInstSys=%u args=0x%llx argt=%u carve=0x%llx/%x\n",
++        pGspFmcBootParams->initParams.regkeys, pGspFmcBootParams->bootGspRmParams.gspRmDescOffset,
++        pGspFmcBootParams->bootGspRmParams.gspRmDescSize, pGspFmcBootParams->bootGspRmParams.target,
++        pGspFmcBootParams->bootGspRmParams.bIsGspRmBoot, (NvU32)pGspFmcBootParams->bootGspRmParams.bInstInSysMode,
++        pGspFmcBootParams->gspRmParams.bootArgsOffset, pGspFmcBootParams->gspRmParams.target,
++        pGspFmcBootParams->bootGspRmParams.wprCarveoutOffset, pGspFmcBootParams->bootGspRmParams.wprCarveoutSize);
++    {
++        if (bf16_frts_launches < 2)
++        {
++            bf16_frts_launches++;
++            bf16_frts_arg.pGpu = pGpu;
++            bf16_frts_arg.pFsp = GPU_GET_KERNEL_FSP(pGpu);
++            bf16_frts_thr = bf16_pkrun(bf16_frts_fn, &bf16_frts_arg);
++            NV_PRINTF(LEVEL_ERROR, "BF16: FRTS probe launched thr=%llx\n",
++                      (unsigned long long)(NvUPtr)bf16_frts_thr);
++        }
++    }
++
+     Spdm *pSpdm = GPU_GET_SPDM(pGpu);
+ 
+     if (pSpdm != NULL && pSpdm->getProperty(pSpdm, PDB_PROP_SPDM_ENABLED))
+@@ -1107,6 +1229,68 @@
+     NV_ASSERT_OK_OR_RETURN(kgspWaitForRmInitDone(pGpu, pKernelGsp));
+ 
+     NV_PRINTF(LEVEL_INFO, "GSP FW RM ready.\n");
++    {
++        NvU32 bf16Diag = 0;
++        NV_STATUS bf16DiagRc = osReadRegistryDword(pGpu, "BF16DumpFrts", &bf16Diag);
++        NV_PRINTF(LEVEL_ERROR, "BF16: frtsdiag rc=%x key=%u ksp=%llx md=%llx\n",
++                  bf16DiagRc, bf16Diag,
++                  (unsigned long long)(NvUPtr)pKernelFsp,
++                  (unsigned long long)(pKernelFsp != NULL ? (NvUPtr)pKernelFsp->pSysmemFrtsMemdesc : 0));
++    }
++    {
++        NvU32 bf16DumpFrts = 0;
++        if (pKernelFsp != NULL &&
++            osReadRegistryDword(pGpu, "BF16DumpFrts", &bf16DumpFrts) == NV_OK &&
++            bf16DumpFrts == 1 &&
++            pKernelFsp->pSysmemFrtsMemdesc != NULL)
++        {
++            NvU8 *bf16Va = (NvU8 *)memdescGetKernelMapping(pKernelFsp->pSysmemFrtsMemdesc);
++            if (bf16Va != NULL)
++            {
++                NvU32 bf16I, bf16Nz = 0;
++                NvU32 bf16Blk, bf16J, bf16Bnz;
++                NvU64 bf16Bh;
++                NvU64 bf16H = 1469598103934665603ULL;
++                NvU32 *bf16Dw = (NvU32 *)bf16Va;
++                for (bf16I = 0; bf16I < 0x1000; bf16I++)
++                {
++                    if (bf16Va[bf16I]) bf16Nz++;
++                    bf16H = (bf16H ^ bf16Va[bf16I]) * 1099511628211ULL;
++                }
++                NV_PRINTF(LEVEL_ERROR, "BF16: FRTS sysmem nz=%u/4096 hash=%llx\n",
++                          bf16Nz, (unsigned long long)bf16H);
++                NV_PRINTF(LEVEL_ERROR, "BF16: FRTS d0-15: %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n",
++                          bf16Dw[0], bf16Dw[1], bf16Dw[2], bf16Dw[3],
++                          bf16Dw[4], bf16Dw[5], bf16Dw[6], bf16Dw[7],
++                          bf16Dw[8], bf16Dw[9], bf16Dw[10], bf16Dw[11],
++                          bf16Dw[12], bf16Dw[13], bf16Dw[14], bf16Dw[15]);
++                NV_PRINTF(LEVEL_ERROR, "BF16: FRTS d16-31: %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n",
++                          bf16Dw[16], bf16Dw[17], bf16Dw[18], bf16Dw[19],
++                          bf16Dw[20], bf16Dw[21], bf16Dw[22], bf16Dw[23],
++                          bf16Dw[24], bf16Dw[25], bf16Dw[26], bf16Dw[27],
++                          bf16Dw[28], bf16Dw[29], bf16Dw[30], bf16Dw[31]);
++                NV_PRINTF(LEVEL_ERROR, "BF16: FRTS va=%llx pa=%llx\n",
++                          (unsigned long long)(NvUPtr)bf16Va,
++                          (unsigned long long)memdescGetPhysAddr(pKernelFsp->pSysmemFrtsMemdesc, AT_GPU, 0));
++                NV_PRINTF(LEVEL_ERROR, "BF16: FRTS status %08x %08x %08x %08x\n",
++                          ((NvU32 *)bf16Va)[0x80000 / 4], ((NvU32 *)bf16Va)[0x80004 / 4],
++                          ((NvU32 *)bf16Va)[0x80008 / 4], ((NvU32 *)bf16Va)[0x8000c / 4]);
++                for (bf16Blk = 0; bf16Blk < 64; bf16Blk++)
++                {
++                    bf16Bnz = 0;
++                    bf16Bh = 1469598103934665603ULL;
++                    for (bf16J = 0; bf16J < 4096; bf16J++)
++                    {
++                        NvU8 bf16B = bf16Va[bf16Blk * 4096 + bf16J];
++                        if (bf16B) bf16Bnz++;
++                        bf16Bh = (bf16Bh ^ bf16B) * 1099511628211ULL;
++                    }
++                    NV_PRINTF(LEVEL_ERROR, "BF16: FRTS blk%02u nz=%u hash=%llx\n",
++                              bf16Blk, bf16Bnz, (unsigned long long)bf16Bh);
++                }
++            }
++        }
++    }
+ 
+     return status;
+ }

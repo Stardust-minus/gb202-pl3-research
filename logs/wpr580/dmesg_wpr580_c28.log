@@ -1,0 +1,12 @@
+[ 1458.758417] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[ 1458.760701] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[ 1461.362330] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 07:34:35 UTC 2026
+[ 1461.415839] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[ 1461.415846] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[ 1461.434845] NVRM: _kgspBootGspRm: unexpected WPR2 already up, cannot proceed with booting GSP
+[ 1461.434849] NVRM: _kgspBootGspRm: (the GPU is likely in a bad state and may need to be reset)
+[ 1461.434856] NVRM: crashcatWayfinderGetReportQueue_V1: insufficiently-sized L1 wayfinder scratch location 0
+[ 1461.434866] NVRM: RmInitAdapter: Cannot initialize GSP firmware RM
+[ 1461.435172] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x40:2028)
+[ 1461.436038] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

@@ -1,0 +1,177 @@
+# Results and evidence
+
+Target: write `FEAT_OVR_PLM` (`0x823804`) and `SS0`/`SS1` (`0x82381c` /
+`0x823820`) from PL3 (FMC/ACR/FSP). The registers are PL3-only: PL0 host and
+PL2 GSP-RM writes do not land. `docs/lab-log.md` is the chronological record
+(Chinese, sections `补1`–`补24`); this file is the consolidated result.
+
+Bench and stacks: see [`bench-setup.md`](bench-setup.md).
+
+## Closed surfaces
+
+### 1. Host (PL0) and GSP-RM (PL2) register writes
+
+- Host BAR0 writes to FEAT/PLM/SS read back unchanged.
+- `PLM 0x1FA7CC` normal-state PL0 write is immune; the write mask shows PL3
+  ownership (bit 3).
+- Evidence: lab-log `补9`; `reports/dma-mmu-mailbox.md`.
+
+### 2. PCI PBI postbox
+
+- The postbox exposes a capability block in config space (`0x9c`, ID `09`,
+  PBLS `14`, PBCC `01`), but `GET_CAPABILITIES` gets no response both
+  pre-driver and with the 615 driver loaded.
+- Host `sysfs` config writes are `EPERM` under VFIO; guest writes reach the
+  device and still get no response.
+- Evidence: lab-log `补9`, `补10`.
+
+### 3. SMBPBI
+
+- The x16 slot has no SMBus connection to the host.
+- In-band FSP `NVDM 0x18` gets no response with every framing tried
+  (`[cmd]`, `[taskId][cmd]`, `[taskId][0x18][cmd]`, `[taskId][0x18][0][cmd]`,
+  bit-31-cleared, taskId 0, one-byte opcode).
+- The driver only treats `NVDM 0x18` as a *response* type and never sends it.
+- Public evidence (OpenUBMC, retail 5090) is also negative.
+- Evidence: lab-log `补13`, `补15`.
+
+### 4. CC / SPDM
+
+- `0x590` reads 0; the SPDM responder path times out; public analysis suggests
+  GeForce has no CC fuse.
+- Evidence: lab-log `补13`, `补15`.
+
+### 5. EMEM channel 4 (PMU/SOE)
+
+- Host (PL0) reads `0xBADF5720`; GSP (PL2) reads `0xBADF5723`.
+- Queue registers read 0; there is no host data path, so no NVDM request can
+  be formed on the PMU/SOE channel.
+- Evidence: lab-log `补17`.
+
+### 6. WPR2 host access
+
+- Host reads of WPR2 return the access-denied fill `0xBAD0AC00`.
+- Boot timeline: devinit/FWSEC arms WPR2; the FMC/ACR and booter load images
+  into it; failed/unloaded boots wipe it to `0xdeaddead` and clear
+  `ADDR_LO/HI`. No "loaded but unarmed" host window.
+- Error-state WPR2 (after a failed COT) is armed but still not host-readable;
+  guest-triggered FLR leaves no readable residue.
+- Evidence: lab-log WPR2 sections, `补4`, `补14`.
+
+### 7. Suspend/resume (SR)
+
+- Resume re-verifies the COT hash and fails with `0x377` when the hash is
+  changed.
+- `GspFwSRMeta` carries an HMAC over the descriptor plus hashes; free heap
+  chunks are excluded from `dataHash`, but no PL3 effect was reached from that
+  exclusion (the line is treated as PL2-bound).
+- Resume COT unsigned fields hit an FMC semantic check (`0x89`).
+- Evidence: lab-log `补5`, `补6`; SR sections.
+
+### 8. FMC container / COT authentication
+
+- Container binding/hash failure: `0x33`; COT hash auth failure: `0x377`;
+  key failure: `0x1db`.
+- The FSP accepts a cross-version FMC (e.g. 580 FMC under the 595 stack) but
+  the FMC/GSP-RM version coupling then fails (`0x841` / `0xaff`; a 595 GSP-RM
+  with a 580 chain panics).
+- C20 container-header race: the FSP COT response is at a stable ~42–43 ms;
+  flipping the 0x48-byte header after the response boots cleanly (`P63`), while
+  flipping at 30 ms fails the hash (`SEND_DONE st=ffff`, RmInitAdapter `0x40`).
+  There is no post-hash/pre-consume window.
+- Evidence: lab-log `补6`, `补24`; `reports/sec-parsers.md`.
+
+### 9. WprMeta / ACR descriptors (580, 595, 615)
+
+- 580 matrix (one field per boot): magic, revision, `gspRmDescSize=0x2000`,
+  `bIsGspRmBoot=0` all fail early with `0x1c`; `bootloaderManifestOffset` →
+  `0x8f`; `sysmemAddrOfSignature+0x1000` → `0x1d`; `sysmemAddrOfRadix3Elf`
+  → `0x2`; `sizeOfRadix3Elf=0x10000000` → `0x9e`; `sizeOfBootloader=0x100000`
+  or bootloader address `+0x1000` → `0xb`.
+- `sizeOfSignature`, `bootloaderCode/DataOffset` are inert; `target`,
+  `wprCarveout*`, `verified` are accepted or inert.
+- `gspRmDescSize` window: `0xF8`, `0x108`, `0x2000` all fail (`0x824` on
+  595/615) → the FMC requires exactly `0x100`.
+- `pmuReservedSize=0` is accepted by the FMC but fails later at the GSP-RM
+  RPC (`NV_ERR_INVALID_ARGUMENT`, `0x62:0x40`) — a PL2 effect.
+- `bInstInSysMode=1` has no observable effect on GB202/595 (WPR2 registers
+  unchanged).
+- 615 FMC ABI: `magic=0`, `size=0xFFFF`, `bIcuEnabled=1`, `bScrubCbcSr=0`
+  all still boot a stock image; a tampered image is still rejected at `0xaff`.
+- Evidence: lab-log `补7`, `补16`, `补18`, `补23`.
+
+### 10. FSP service surface
+
+- CAPS: only subcommand `0x20` answers
+  (`c0000000 1510de7e 00000001 00000016 00000000 00000020`); other subs are
+  `0x153`.
+- ROMREAD: silent. INFOROM: `0xc2` for the object tags tried.
+- HULK: error; FW_UPDATE, TNVL: no answer; FSP_GSP_COMM (`0x21`), RM_RPC
+  (`0x25`) and GMCAPI (`0x26`): silent.
+- The 615 DMEM-log command (`0x06`) times out even with the CMS2 log path
+  working.
+- Evidence: lab-log `补13`, `补15`, `补18`, `补24`.
+
+### 11. vBIOS / FRTS sysmem image
+
+- With sysmem FRTS forced on, the FSP writes the card's current vBIOS/GFWI
+  image (1 MiB, `GFWI` header, vBIOS from `0x2700`, version string at
+  `0x3431`) into host-writable sysmem at ~22 ms after the boot args; GSP-RM is
+  ready ~0.8 s later.
+- The consumer is at most GSP-RM (PL2); a clean "tampered copy executed"
+  result was never obtained. The `skip-clear` variant caused a host
+  use-after-free/GPF and must not be run.
+- C42 (unsigned vBIOS/devinit input) is false on GB202: the open driver does
+  not read the ROM (`_395e98` stub); devinit is executed by the FSP from the
+  ROM, so the host has no input before the FEAT lock.
+- Evidence: lab-log `补19`–`补22`; `reports/vbios-devinit.md`.
+
+### 12. PMU / engines / SEC2
+
+- GB202 PMU block `0x8F4000` reads are blocked; legacy `0x10A000` is a
+  poisoned stub. No FECS/GPCCS Falcon at the old addresses; SEC2 IMEM is
+  empty/blocked. vBIOS devinit tables are HS-authenticated.
+- Evidence: `reports/pmu-engines.md`; lab-log `补11`.
+
+### 13. 615 stack and 620
+
+- 615.78.08 adds a split ucodes firmware and new boot-parameter fields; the
+  fields tested (magic, size, ICU, scrub, paging) are negative.
+- 620.73.04 changes only FMC/GSP-RM; the FSP and GSP boot ROM are immutable
+  ROM, so the 620 stack cannot change FSP behavior.
+- Evidence: lab-log `补8`, `补18`.
+
+### 14. Host-side levers (not PL3)
+
+- UEFI variables, kexec and unsigned host modules can change the host's
+  trust state but do not reach the GPU's PL3 gate.
+- Evidence: `docs/kexec-unsigned-modules.md`, `docs/sb-attribute-block.md`.
+
+## Remaining / untested
+
+These are the items that were on the final strategy list and never executed,
+or executed only partially. None was run on the card after the final
+conclusion.
+
+| Item | Estimate | Cost | Note |
+|---|---|---|---|
+| C13 FSP message-parser fuzz | ~2–4% | days | Not run: a bad parser state may need a power cycle; the rented card had no remote power-cycle path. |
+| C3 radix3 ELF/manifest structural sweep | 4–7% | 1 day | The only pre-auth parser surface on a plaintext host-built image; VM-only, low card risk. |
+| WprMeta crash queue PA | 2–4% | 0.5 day | `sysmemAddrOfCrashReportQueue` points at a host buffer; may leak FMC state or give a fault PC; not a FEAT path by itself. |
+| `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |
+| COT `frtsSysmemSize` | 3–5% | 0.5 day | Only the fixed 1 MiB sysmem FRTS was run; the size is host-set and the FSP is the PL3 consumer. |
+| `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
+| SR free-chunk smuggling | 2–4% | 1–2 days | Free chunks are excluded from the HMAC; likely PL2-bound. |
+| 620 flags / SEC2 side-load | 1–3% | days | PL2. |
+| UEFI variables | 2–4% | 1 day | Host side; does not reach FEAT. |
+
+The honest overall estimate at closure: no reachable software path to a FEAT
+write; the direct-PL3 lotteries above are single-digit percent each, and C13
+additionally requires a sacrificial card or a power-cycle window.
+
+## Conclusion
+
+**No reachable software surface yields a PL3 write to FEAT_OVR_PLM/SS.** The
+gate is enforced by the FSP/fused-key chain, by FMC parser bounds, and by the
+WPR2/EMEM/DMA firewalls. The remaining experiments are low-probability
+parser-fuzz surfaces, not a hidden functional path.

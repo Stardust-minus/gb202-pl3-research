@@ -1,0 +1,246 @@
+[    9.370279] nvidia: loading out-of-tree module taints kernel.
+[    9.370289] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    9.412907] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    9.415906] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   12.017444] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 09:28:25 UTC 2026
+[   12.099342] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x124a16000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x124a17000 argt=2 carve=0x0/0
+[   12.099498] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8e42ca702f80
+[   12.099511] NVRM: bf16_frts_fn: BF16: FRTS probe start
+[   12.122352] NVRM: bf16_frts_fn: BF16: FRTS tampered 0x3439 -> 37
+[   12.122355] NVRM: bf16_frts_fn: BF16: FRTS GFWI seen i=228 ms=22 ver=56
+[   12.122356] NVRM: bf16_frts_fn: BF16: FRTS probe done
+[   12.122598] NVRM: GPU0 kfspProcessCommandResponse_GH100: FSP response reported error. Task ID: 0x1 Command type: 0x14 Error code: 0x33
+[   12.122603] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.122604] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.122607] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.122610] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.122612] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.122614] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.122631] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122634] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.122641] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122641] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.122645] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122646] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.122649] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122650] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.122654] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122654] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.122658] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122658] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.122708] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.122709] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.122710] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F430  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.122711] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F440  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.122711] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F450  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.122712] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F460  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122713] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F470  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.122713] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F480  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.122714] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F490  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122715] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4A0  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.122715] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4B0  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.122716] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4C0  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122717] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4D0  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.122717] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4E0  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.122718] NVRM: GPU0 kfspSendBootCommands_GH100: Sent following content to FSP: 
+[   12.122719] NVRM: GPU0 kfspSendBootCommands_GH100: version=0x2, size=0x35c, gspFmcSysmemOffset=0x12dd00000
+[   12.122720] NVRM: GPU0 kfspSendBootCommands_GH100: frtsSysmemOffset=0x12dc00000, frtsSysmemSize=0x100000
+[   12.122720] NVRM: GPU0 kfspSendBootCommands_GH100: frtsVidmemOffset=0x1b40000, frtsVidmemSize=0x100000
+[   12.122721] NVRM: GPU0 kfspSendBootCommands_GH100: gspBootArgsSysmemOffset=0x124a15000
+[   12.122721] NVRM: GPU0 kfspSendBootCommands_GH100: FSP boot cmds failed. RM cannot boot.
+[   12.122724] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.122725] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.122727] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.122730] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.122732] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.122734] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.122738] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122738] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.122742] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122742] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.122746] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122746] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.122750] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122751] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.122754] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122755] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.122758] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122759] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.122804] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.122805] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.122806] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4E0  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.122806] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4F0  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.122807] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F500  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.122808] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F510  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122808] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F520  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.122809] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F530  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.122810] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F540  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122810] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F550  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.122811] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F560  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.122812] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F570  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.122812] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F580  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.122813] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F590  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.122816] NVRM: GPU0 kfspReleaseProxyImage_IMPL: BF16: FRTS release key=1 md=ffff8e42cb394008
+[   12.122820] NVRM: GPU0 kfspReleaseProxyImage_IMPL: BF16: FRTS sysmem nz=3090/4096 hash=ff31b4558756423c
+[   12.122822] NVRM: GPU0 kfspReleaseProxyImage_IMPL: BF16: FRTS d0-15: 49574647 00000001 00000028 00000017 00000000 00000100 0000008c 00000044 00002700 0006fe00 00000000 00000000 00000000 00000000 00000000 00000000
+[   12.122822] NVRM: GPU0 kfspReleaseProxyImage_IMPL: BF16: FRTS d16-31: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   12.123862] NVRM: GPU0 nvCheckOkFailedNoLog: Check failed: Failure: Generic Error [NV_ERR_GENERIC] (0x0000FFFF) returned from kfspSendBootCommands_HAL(pGpu, pKernelFsp) @ kernel_gsp_gh100.c:1100
+[   12.123881] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x124a16000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x124a17000 argt=2 carve=0x0/0
+[   12.123966] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8e42ca700000
+[   12.123974] NVRM: bf16_frts_fn: BF16: FRTS probe start
+[   12.147698] NVRM: bf16_frts_fn: BF16: FRTS tampered 0x3439 -> 37
+[   12.147701] NVRM: bf16_frts_fn: BF16: FRTS GFWI seen i=237 ms=23 ver=56
+[   12.147702] NVRM: bf16_frts_fn: BF16: FRTS probe done
+[   12.147926] NVRM: GPU0 kfspProcessCommandResponse_GH100: FSP response reported error. Task ID: 0x1 Command type: 0x14 Error code: 0x33
+[   12.147931] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.147932] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.147935] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.147937] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.147939] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.147941] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.147945] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147945] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.147949] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147950] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.147953] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147954] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.147958] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147958] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.147962] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147962] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.147966] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.147966] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.148013] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.148013] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.148014] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F430  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.148015] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F440  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.148016] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F450  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.148016] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F460  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148017] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F470  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.148018] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F480  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.148018] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F490  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148019] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4A0  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.148019] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4B0  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.148020] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4C0  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148021] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4D0  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.148021] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4E0  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.148022] NVRM: GPU0 kfspSendBootCommands_GH100: Sent following content to FSP: 
+[   12.148023] NVRM: GPU0 kfspSendBootCommands_GH100: version=0x2, size=0x35c, gspFmcSysmemOffset=0x12dd00000
+[   12.148024] NVRM: GPU0 kfspSendBootCommands_GH100: frtsSysmemOffset=0x12dc00000, frtsSysmemSize=0x100000
+[   12.148024] NVRM: GPU0 kfspSendBootCommands_GH100: frtsVidmemOffset=0x10520000, frtsVidmemSize=0x100000
+[   12.148025] NVRM: GPU0 kfspSendBootCommands_GH100: gspBootArgsSysmemOffset=0x124a15000
+[   12.148025] NVRM: GPU0 kfspSendBootCommands_GH100: FSP boot cmds failed. RM cannot boot.
+[   12.148028] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.148029] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.148031] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.148033] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.148035] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.148038] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.148041] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148042] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.148045] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148046] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.148049] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148050] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.148053] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148054] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.148058] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148058] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.148062] NVRM: GPU0 gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.148062] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.148108] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.148109] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.148110] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4E0  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.148110] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F4F0  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.148111] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F500  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.148112] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F510  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148112] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F520  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.148113] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F530  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.148113] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F540  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148114] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F550  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.148115] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F560  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.148115] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F570  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.148116] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F580  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.148117] NVRM: GPU0 nvDbgDumpBufferBytes: FFFFD1B34089F590  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.148126] general protection fault, probably for non-canonical address 0x9572690b4d6f7307: 0000 [#1] PREEMPT SMP NOPTI
+[   12.150042] CPU: 5 PID: 1181 Comm: gpuopen Tainted: G           OE      6.8.0-147-generic #147-Ubuntu
+[   12.151667] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   12.153291] RIP: 0010:hrtimer_active+0xd/0x60
+[   12.154131] Code: 7c a1 48 83 c0 01 e9 63 ff ff ff 66 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 44 00 00 55 48 89 e5 48 8b 57 30 <8b> 42 10 a8 01 74 09 f3 90 8b 42 10 a8 01 75 f7 80 7f 38 00 75 24
+[   12.157267] RSP: 0018:ffffd1b34089f510 EFLAGS: 00010286
+[   12.158245] RAX: ffff8e42c55a8008 RBX: ffff8e42c2fa2cc0 RCX: 0000000000000000
+[   12.159524] RDX: 9572690b4d6f72f7 RSI: ffff8e42c2fa2cc0 RDI: ffff8e42c2fa2cc0
+[   12.160807] RBP: ffffd1b34089f510 R08: 0000000000000000 R09: 0000000000000000
+[   12.162093] R10: 0000000000000000 R11: 0000000000000000 R12: ffff8e42cb38c008
+[   12.163381] R13: ffff8e42c55a8008 R14: ffffd1b340ff5168 R15: 0000000000000000
+[   12.164666] FS:  00007d69dc682740(0000) GS:ffff8e463fc80000(0000) knlGS:0000000000000000
+[   12.166086] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.167160] CR2: 000057da27a91004 CR3: 00000001053a2000 CR4: 0000000000750ef0
+[   12.168447] PKRU: 55555554
+[   12.169059] Call Trace:
+[   12.169633]  <TASK>
+[   12.170154]  hrtimer_cancel+0x15/0x50
+[   12.170919]  nv_destroy_nano_timer+0x15/0x30 [nvidia]
+[   12.171966]  osDestroyNanoTimer+0xd/0x20 [nvidia]
+[   12.173040]  tmrEventDestroyOSTimer_OSTIMER+0x3b/0x80 [nvidia]
+[   12.174259]  tmrEventDestroy_IMPL+0x5f/0xf0 [nvidia]
+[   12.175318]  kfspCleanupBootState_IMPL+0x24/0xa0 [nvidia]
+[   12.176479]  kfspSendBootCommands_GH100+0x1a4/0x1f0 [nvidia]
+[   12.177690]  kgspBootstrap_GH100+0x75a/0xe4e [nvidia]
+[   12.178790]  ? nbsiReadRegistryDword+0xc1/0x1d0 [nvidia]
+[   12.179896]  kgspInitRm_IMPL+0x1343/0x23d0 [nvidia]
+[   12.180968]  RmInitAdapter+0x117e/0x2080 [nvidia]
+[   12.182037]  ? _raw_spin_lock_irqsave+0xe/0x20
+[   12.182940]  ? os_release_mutex+0xe/0x20 [nvidia]
+[   12.183926]  rm_init_adapter+0x135/0x140 [nvidia]
+[   12.184990]  nv_start_device+0x3f2/0x7c0 [nvidia]
+[   12.185969]  nv_open_device+0xa3/0x2d0 [nvidia]
+[   12.186927]  nvidia_open+0x25f/0x4a0 [nvidia]
+[   12.187857]  chrdev_open+0xcf/0x250
+[   12.188606]  ? __pfx_chrdev_open+0x10/0x10
+[   12.189436]  do_dentry_open+0x21d/0x570
+[   12.190233]  vfs_open+0x33/0x50
+[   12.190915]  do_open+0x2ed/0x470
+[   12.191621]  path_openat+0x135/0x2d0
+[   12.192381]  do_filp_open+0xaf/0x170
+[   12.193131]  do_sys_openat2+0xb3/0xe0
+[   12.193900]  __x64_sys_openat+0x55/0xa0
+[   12.194700]  x64_sys_call+0x1eb1/0x25a0
+[   12.195492]  do_syscall_64+0x87/0x180
+[   12.196265]  ? do_read_fault+0x112/0x200
+[   12.197071]  ? do_fault+0xf0/0x260
+[   12.197802]  ? handle_pte_fault+0x114/0x1d0
+[   12.198653]  ? __handle_mm_fault+0x654/0x790
+[   12.199518]  ? __count_memcg_events+0x6b/0x120
+[   12.200415]  ? count_memcg_events.constprop.0+0x2a/0x50
+[   12.201426]  ? handle_mm_fault+0xad/0x380
+[   12.202255]  ? arch_exit_to_user_mode_prepare.isra.0+0x1a/0xe0
+[   12.203365]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[   12.204344]  ? irqentry_exit+0x43/0x50
+[   12.205118]  ? exc_page_fault+0x94/0x1b0
+[   12.205925]  entry_SYSCALL_64_after_hwframe+0x78/0x80
+[   12.206914] RIP: 0033:0x7d69dc51b445
+[   12.207683] Code: 83 e2 40 75 50 89 f0 f7 d0 a9 00 00 41 00 74 45 80 3d 0e 0c 0f 00 00 74 60 89 da 4c 89 e6 bf 9c ff ff ff b8 01 01 00 00 0f 05 <48> 3d 00 f0 ff ff 0f 87 7f 00 00 00 48 8b 55 b8 64 48 2b 14 25 28
+[   12.210908] RSP: 002b:00007fff9e2bc8c0 EFLAGS: 00000202 ORIG_RAX: 0000000000000101
+[   12.212342] RAX: ffffffffffffffda RBX: 0000000000000002 RCX: 00007d69dc51b445
+[   12.213653] RDX: 0000000000000002 RSI: 000057da27a91004 RDI: 00000000ffffff9c
+[   12.214969] RBP: 00007fff9e2bc930 R08: 0000000000000000 R09: 00007d69dc692380
+[   12.216289] R10: 0000000000000000 R11: 0000000000000202 R12: 000057da27a91004
+[   12.217607] R13: 0000000000000000 R14: 000057da27a92d98 R15: 00007d69dc6c5000
+[   12.218931]  </TASK>
+[   12.219463] Modules linked in: nvidia(OE) ecdh_generic ecc 9p netfs isofs binfmt_misc ppdev nls_iso8859_1 kvm_amd ccp kvm 9pnet_virtio irqbypass 9pnet parport_pc parport joydev input_leds serio_raw sch_fq_codel dm_multipath msr efi_pstore nfnetlink dmi_sysfs ip_tables x_tables autofs4 btrfs blake2b_generic raid10 raid456 async_raid6_recov async_memcpy async_pq async_xor async_tx xor raid6_pq libcrc32c raid1 raid0 crct10dif_pclmul crc32_pclmul polyval_clmulni polyval_generic ghash_clmulni_intel sha256_ssse3 sha1_ssse3 vga16fb vgastate ahci psmouse libahci aesni_intel crypto_simd cryptd
+[   12.228127] ---[ end trace 0000000000000000 ]---
+[   12.229062] RIP: 0010:hrtimer_active+0xd/0x60
+[   12.229961] Code: 7c a1 48 83 c0 01 e9 63 ff ff ff 66 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 44 00 00 55 48 89 e5 48 8b 57 30 <8b> 42 10 a8 01 74 09 f3 90 8b 42 10 a8 01 75 f7 80 7f 38 00 75 24
+[   12.233226] RSP: 0018:ffffd1b34089f510 EFLAGS: 00010286
+[   12.234259] RAX: ffff8e42c55a8008 RBX: ffff8e42c2fa2cc0 RCX: 0000000000000000
+[   12.235599] RDX: 9572690b4d6f72f7 RSI: ffff8e42c2fa2cc0 RDI: ffff8e42c2fa2cc0
+[   12.236931] RBP: ffffd1b34089f510 R08: 0000000000000000 R09: 0000000000000000
+[   12.238278] R10: 0000000000000000 R11: 0000000000000000 R12: ffff8e42cb38c008
+[   12.239619] R13: ffff8e42c55a8008 R14: ffffd1b340ff5168 R15: 0000000000000000
+[   12.240958] FS:  00007d69dc682740(0000) GS:ffff8e463fc80000(0000) knlGS:0000000000000000
+[   12.242489] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.243614] CR2: 000057da27a91004 CR3: 00000001053a2000 CR4: 0000000000750ef0
+[   12.244951] PKRU: 55555554
+BAR0 0014dc = 00000000

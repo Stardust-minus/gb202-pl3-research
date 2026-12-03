@@ -1,0 +1,21 @@
+# Binaries and proprietary artifacts that must never enter the repo
+*.bin
+*.run
+*.o
+*.ko
+*.img
+*.qcow2
+*.zst
+*.xz
+*.gz
+*.der
+*.crt
+*.key
+*.pem
+
+# Local build products
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order

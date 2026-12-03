@@ -1,0 +1,142 @@
+[    8.373646] nvidia: loading out-of-tree module taints kernel.
+[    8.373653] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    8.409156] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    8.411996] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   11.084844] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.084869] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1281d8000 target=1
+[   11.084872] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   11.135990] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   11.135995] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   11.135996] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   11.135999] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x9f
+[   11.136002] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x0
+[   11.136005] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x0
+[   11.136008] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   11.136010] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0x824
+[   11.136012] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+[   11.136017] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PBUS_SW_SCRATCH_GSP_FMC_ERROR = 0x12000824
+[   11.136019] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0x0
+[   11.136021] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0x0
+[   11.136023] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0x0
+[   11.136025] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0x0
+[   11.136165] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   11.136167] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   11.136168] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E008  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   11.136169] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E018  00  00  00  00  00  00  00  00    00  00  14  00  75  01  00  00
+[   11.136169] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E028  0a  00  00  00  02  00  00  00    00  00  00  00  00  00  00  00
+[   11.136170] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E038  00  00  14  00  75  01  00  00    0a  00  00  00  02  00  00  00
+[   11.136171] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E048  00  00  00  00  00  00  00  00    00  00  14  00  db  01  00  00
+[   11.136171] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E058  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   11.136172] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E068  00  00  14  00  db  01  00  00    0a  00  00  00  00  00  00  00
+[   11.136172] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E078  00  00  00  00  00  00  00  00    00  00  14  00  77  01  00  00
+[   11.136173] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E088  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   11.136174] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E098  00  00  14  00  77  01  00  00    0a  00  00  00  00  00  00  00
+[   11.136174] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E0A8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   11.136175] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A823E0B8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.136870] NVRM: GPU0 kfspWaitForResponse: FSP command timed out
+[   12.136933] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   12.136938] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1281d8000 target=1
+[   12.136940] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   12.189054] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   12.189060] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.189061] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.189064] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x9f
+[   12.189066] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x0
+[   12.189069] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x0
+[   12.189072] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.189075] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0x824
+[   12.189077] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+[   12.189081] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PBUS_SW_SCRATCH_GSP_FMC_ERROR = 0x12000824
+[   12.189084] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0x0
+[   12.189086] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0x0
+[   12.189087] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0x0
+[   12.189089] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0x0
+[   12.189217] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.189218] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.189219] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C008  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.189219] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C018  00  00  00  00  00  00  00  00    00  00  14  00  75  01  00  00
+[   12.189220] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C028  0a  00  00  00  02  00  00  00    00  00  00  00  00  00  00  00
+[   12.189221] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C038  00  00  14  00  75  01  00  00    0a  00  00  00  02  00  00  00
+[   12.189221] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C048  00  00  00  00  00  00  00  00    00  00  14  00  db  01  00  00
+[   12.189222] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C058  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.189223] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C068  00  00  14  00  db  01  00  00    0a  00  00  00  00  00  00  00
+[   12.189223] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C078  00  00  00  00  00  00  00  00    00  00  14  00  77  01  00  00
+[   12.189224] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C088  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.189224] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C098  00  00  14  00  77  01  00  00    0a  00  00  00  00  00  00  00
+[   12.189225] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C0A8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.189226] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8B115C0B8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   13.189872] NVRM: GPU0 kfspWaitForResponse: FSP command timed out
+[   13.189918] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   13.189921] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1281d8000 target=1
+[   13.189921] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   13.242002] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   13.242008] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   13.242009] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   13.242013] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x9f
+[   13.242016] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x0
+[   13.242018] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x0
+[   13.242021] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   13.242029] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0x824
+[   13.242033] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+[   13.242038] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PBUS_SW_SCRATCH_GSP_FMC_ERROR = 0x12000824
+[   13.242043] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0x0
+[   13.242045] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0x0
+[   13.242047] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0x0
+[   13.242049] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0x0
+[   13.242177] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   13.242178] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   13.242179] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC008  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   13.242180] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC018  00  00  00  00  00  00  00  00    00  00  14  00  75  01  00  00
+[   13.242180] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC028  0a  00  00  00  02  00  00  00    00  00  00  00  00  00  00  00
+[   13.242181] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC038  00  00  14  00  75  01  00  00    0a  00  00  00  02  00  00  00
+[   13.242181] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC048  00  00  00  00  00  00  00  00    00  00  14  00  db  01  00  00
+[   13.242182] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC058  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   13.242183] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC068  00  00  14  00  db  01  00  00    0a  00  00  00  00  00  00  00
+[   13.242183] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC078  00  00  00  00  00  00  00  00    00  00  14  00  77  01  00  00
+[   13.242184] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC088  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   13.242185] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC098  00  00  14  00  77  01  00  00    0a  00  00  00  00  00  00  00
+[   13.242185] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC0A8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   13.242186] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB8A7BBC0B8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   14.242867] NVRM: GPU0 kfspWaitForResponse: FSP command timed out
+[   14.242913] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   14.242917] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x2000 descOff=0x1281d8000 target=1
+[   14.242918] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=7 val=8192 icu=0 scrub=0
+[   14.295007] NVRM: GPU0 gpuReportGspFmcErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x824, additional info=0x0
+[   14.295013] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   14.295014] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   14.295017] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x9f
+[   14.295025] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x0
+[   14.295031] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x0
+[   14.295033] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   14.295036] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0x824
+[   14.295042] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+[   14.295046] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PBUS_SW_SCRATCH_GSP_FMC_ERROR = 0x12000824
+[   14.295049] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0x0
+[   14.295051] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0x0
+[   14.295053] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0x0
+[   14.295055] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0x0
+[   14.295185] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   14.295185] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   14.295186] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84008  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   14.295187] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84018  00  00  00  00  00  00  00  00    00  00  14  00  75  01  00  00
+[   14.295188] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84028  0a  00  00  00  02  00  00  00    00  00  00  00  00  00  00  00
+[   14.295188] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84038  00  00  14  00  75  01  00  00    0a  00  00  00  02  00  00  00
+[   14.295189] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84048  00  00  00  00  00  00  00  00    00  00  14  00  db  01  00  00
+[   14.295190] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84058  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   14.295190] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84068  00  00  14  00  db  01  00  00    0a  00  00  00  00  00  00  00
+[   14.295191] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84078  00  00  00  00  00  00  00  00    00  00  14  00  77  01  00  00
+[   14.295191] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84088  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   14.295192] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD84098  00  00  14  00  77  01  00  00    0a  00  00  00  00  00  00  00
+[   14.295193] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD840A8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   14.295193] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8AB89AD840B8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   15.295867] NVRM: GPU0 kfspWaitForResponse: FSP command timed out
+[   15.295915] NVRM: GPU0 kgspInitRm_IMPL: Max GSP-RM boot attempts exceeded: 4/4
+[   15.295948] NVRM: GPU0 RmInitAdapter: Cannot initialize GSP firmware RM
+[   15.296641] NVRM: GPU0 iovaspaceDestruct_IMPL: 2 left-over mappings in IOVAS 0x2
+[   15.296651] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x55:2130)
+[   15.297466] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0
+[   15.299269] NVRM: GPU 0000:00:02.0 init failed during probe (ret=-5).
+[   15.299364] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  615.78.08  Release Build  (root@bf16vm)  Thu Dec  3 09:06:33 UTC 2026
+[   15.304220] NVRM: GPU 0000:00:02.0: GPU failed probe-time init, open returning -EIO
+BAR0 0014dc = 12000824

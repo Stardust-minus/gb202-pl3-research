@@ -1,0 +1,39 @@
+[    8.826847] nvidia: loading out-of-tree module taints kernel.
+[    8.826856] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    8.861834] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    8.864304] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   11.540736] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC magic=20434d46 size=256
+[   11.540743] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC descSize=0x100 descOff=0x128303000 target=1
+[   11.540743] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FMC case=0 val=0 icu=0 scrub=0
+[   12.684740] NVRM: GPU0 kgspBootstrap_GH100: BF16: healthy-state dump
+[   12.684747] NVRM: GPU0 kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.684747] NVRM: GPU0 kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.684750] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x9f
+[   12.684751] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x0
+[   12.684757] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x0
+[   12.684759] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.684760] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0x0
+[   12.684761] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+[   12.684762] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PBUS_SW_SCRATCH_GSP_FMC_ERROR = 0x0
+[   12.684764] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0x4ec494bd
+[   12.684765] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0x4ec494bd
+[   12.684765] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0x0
+[   12.684766] NVRM: GPU0 kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0x0
+[   12.684814] NVRM: GPU0 _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.684814] NVRM: GPU0 nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.684815] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A008  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.684816] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A018  00  00  00  00  00  00  00  00    00  00  14  00  75  01  00  00
+[   12.684817] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A028  0a  00  00  00  02  00  00  00    00  00  00  00  00  00  00  00
+[   12.684817] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A038  00  00  14  00  75  01  00  00    0a  00  00  00  02  00  00  00
+[   12.684818] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A048  00  00  00  00  00  00  00  00    00  00  14  00  db  01  00  00
+[   12.684818] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A058  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.684819] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A068  00  00  14  00  db  01  00  00    0a  00  00  00  00  00  00  00
+[   12.684820] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A078  00  00  00  00  00  00  00  00    00  00  14  00  77  01  00  00
+[   12.684820] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A088  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.684821] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A098  00  00  14  00  77  01  00  00    0a  00  00  00  00  00  00  00
+[   12.684821] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A0A8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.684822] NVRM: GPU0 nvDbgDumpBufferBytes: FFFF8D780268A0B8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   13.685099] NVRM: GPU0 kfspWaitForResponse: FSP command timed out
+[   13.934532] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  615.78.08  Release Build  (root@bf16vm)  Thu Dec  3 09:07:20 UTC 2026
+BAR0 0014dc = 00000000

@@ -1,0 +1,101 @@
+[    9.356180] nvidia: loading out-of-tree module taints kernel.
+[    9.356189] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    9.398721] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    9.401201] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   12.002065] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 10:42:00 UTC 2026
+[   12.066381] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[   12.066389] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[   12.085760] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE launch started=0
+[   12.085765] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE desc codeOff=0xf200 manifest=0x0 off=0xf200
+[   12.085902] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE thr=FFFF8E1202C30000
+[   12.085911] NVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x127b57000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x127b58000 argt=2 carve=0x0/0\n
+[   12.085914] NVRM: bf16_race_fn: BF16: RACE entered
+[   12.085927] NVRM: bf16_race_get_keys: BF16: RACE keys run=1 us=30000 off=0x0 n=72 mask=0x1 rev=0
+[   12.086400] NVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[   12.086403] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[   12.086404] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x131600000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x127b56000
+[   12.086935] NVRM: bf16_race_fn: BF16: RACE start va=FFFFD11840F7B000 off=0x0 us=5
+[   12.086938] NVRM: bf16_race_fn: BF16: HDR 03 04 48 00 00 4a 03 00 00 00 00 00 00 58 02 00 00 00 00 00 00 e8 00 00
+[   12.116944] NVRM: bf16_race_fn: BF16: DUMP @0x0 03 04 48 00 00 4a 03 00 00 00 00 00 00 58 02 00
+[   12.116963] NVRM: bf16_race_fn: BF16: RACE post 02
+[   12.116964] NVRM: bf16_race_fn: BF16: RACE once at 30000 us off=0x0
+[   12.116984] NVRM: bf16_race_fn: BF16: RACE done
+[   12.121016] NVRM: kfspProcessCommandResponse_GH100: FSP response reported error. Task ID: 0x1 Command type: 0x14 Error code: 0x177
+[   12.121021] NVRM: kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.121022] NVRM: kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.121025] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.121027] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.121030] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.121032] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.121049] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121051] NVRM: kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.121056] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121056] NVRM: kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.121060] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121060] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.121064] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121065] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.121068] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121069] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.121072] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121073] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.121124] NVRM: _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.121125] NVRM: nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.121126] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF568  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.121127] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF578  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.121127] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF588  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.121128] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF598  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121129] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5A8  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.121129] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5B8  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.121130] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5C8  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121130] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5D8  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.121131] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5E8  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.121132] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF5F8  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121132] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF608  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.121133] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF618  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.121134] NVRM: kfspSendBootCommands_GH100: Sent following content to FSP: 
+[   12.121135] NVRM: kfspSendBootCommands_GH100: version=0x2, size=0x35c, gspFmcSysmemOffset=0x131600000
+[   12.121135] NVRM: kfspSendBootCommands_GH100: frtsSysmemOffset=0x0, frtsSysmemSize=0x0
+[   12.121136] NVRM: kfspSendBootCommands_GH100: frtsVidmemOffset=0x40000000, frtsVidmemSize=0x100000
+[   12.121136] NVRM: kfspSendBootCommands_GH100: gspBootArgsSysmemOffset=0x127b56000
+[   12.121137] NVRM: kfspSendBootCommands_GH100: FSP boot cmds failed. RM cannot boot.
+[   12.121140] NVRM: kfspDumpDebugState_GB100: FSP microcode v4.76
+[   12.121140] NVRM: kfspDumpDebugState_GB100: GPU 0000:00:02
+[   12.121143] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(0) = 0x33
+[   12.121145] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(1) = 0x2270000
+[   12.121147] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(2) = 0x2000000
+[   12.121150] NVRM: kfspDumpDebugState_GB100: NV_PFSP_FALCON_COMMON_SCRATCH_GROUP_2(3) = 0xa
+[   12.121153] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110040,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121154] NVRM: kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX0 = 0xbadf4100
+[   12.121157] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110044,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121158] NVRM: kfspDumpDebugState_GB100: NV_PGSP_FALCON_MAILBOX1 = 0xbadf4100
+[   12.121161] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110804,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121162] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(0) = 0xbadf4100
+[   12.121166] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110808,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121166] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(1) = 0xbadf4100
+[   12.121170] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x11080c,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121171] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(2) = 0xbadf4100
+[   12.121174] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110810,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.121175] NVRM: kfspDumpDebugState_GB100: NV_PGSP_MAILBOX(3) = 0xbadf4100
+[   12.121221] NVRM: _kfspPrintCms2Log_GB100: CMS2 Log:
+[   12.121222] NVRM: nvDbgDumpBufferBytes:                   x0  x1  x2  x3  x4  x5  x6  x7    x8  x9  xa  xb  xc  xd  xe  xf
+[   12.121222] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF618  00  00  14  00  33  00  00  00    0a  00  00  00  00  00  27  02
+[   12.121223] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF628  00  00  00  02  00  00  00  00    00  00  14  00  33  00  00  00
+[   12.121224] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF638  0a  00  00  00  00  00  27  02    00  00  00  02  00  00  00  00
+[   12.121224] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF648  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121225] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF658  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.121226] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF668  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.121226] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF678  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121227] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF688  00  00  00  00  00  00  00  00    00  00  14  00  9f  00  00  00
+[   12.121228] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF698  0a  00  00  00  00  00  00  00    00  00  00  00  00  00  00  00
+[   12.121228] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF6A8  00  00  14  00  9f  00  00  00    0a  00  00  00  00  00  00  00
+[   12.121229] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF6B8  00  00  00  00  00  00  00  00    00  00  14  00  00  00  14  00
+[   12.121230] NVRM: nvDbgDumpBufferBytes: FFFFD118408BF6C8  00  00  14  00  00  00  14  00    00  00  14  00  ff  00  00  00
+[   12.122277] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=ffff
+[   12.122294] NVRM: _kgspBootGspRm: unexpected WPR2 already up, cannot proceed with booting GSP
+[   12.122296] NVRM: _kgspBootGspRm: (the GPU is likely in a bad state and may need to be reset)
+[   12.122303] NVRM: gpuHandleSanityCheckRegReadError_GH100: Possible bad register read: addr: 0x110094,  regvalue: 0xbadf4100,  error code: Unknown SYS_PRI_ERROR_CODE
+[   12.122323] NVRM: RmInitAdapter: Cannot initialize GSP firmware RM
+[   12.122704] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x40:2028)
+[   12.123330] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

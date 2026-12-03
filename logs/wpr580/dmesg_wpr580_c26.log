@@ -1,0 +1,62 @@
+[ 1435.367884] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[ 1435.370221] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[ 1437.970915] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 07:34:35 UTC 2026
+[ 1438.023973] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[ 1438.023983] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[ 1438.043135] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=26 val=0x1000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x144d0f000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x1000 argt=2 carve=0x0/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1438.043761] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1438.043762] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x142980000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x144d0a000
+[ 1438.087166] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1438.310552] NVRM: kgspHealthCheck_TU102: ****************************** GSP-CrashCat Report *******************************
+[ 1438.310557] NVRM: Xid (PCI:0000:00:02): 120, GSP task panic: unknown error (0) @ pc:0x1006d46, aux:0x0, partition:4#0, task:1
+[ 1438.310562] NVRM:     Reported by libos partition:4#5 kernel v3.1 [0] @ ts:1325592
+[ 1438.310563] NVRM:     RISC-V CSR State:
+[ 1438.310564] NVRM:         sstatus:0x0000000200000020  sscratch:0xffffffffa3015030     sie:0x0000000000000220  sip:0x0000000000000000
+[ 1438.310565] NVRM:         sepc:0x0000000001006d46     stval:0x0000000000000000  scause:0x0000000000000002
+[ 1438.310566] NVRM:     RISC-V GPR State:
+[ 1438.310566] NVRM:         ra:0x0000000001006d3c   sp:0x0000000000307fe0   gp:0x0000000000000000   tp:0x0000000000000000
+[ 1438.310567] NVRM:         a0:0x0000000000000000   a1:0x000000000000000a   a2:0x0000000000000001   a3:0x0000000000000001
+[ 1438.310568] NVRM:         a4:0x0000000000000000   a5:0x0000000000307d70   a6:0x0000000000000001   a7:0x0000000000002000
+[ 1438.310568] NVRM:         s0:0x0000000000307ff0   s1:0x0000000000000000   s2:0x0000000000000000   s3:0x0000000000000000
+[ 1438.310569] NVRM:         s4:0x0000000000000000   s5:0x0000000000000000   s6:0x0000000000000000   s7:0x0000000000000000
+[ 1438.310569] NVRM:         s8:0x0000000000000000   s9:0x0000000000000000  s10:0x0000000000000000  s11:0x0000000000000000
+[ 1438.310570] NVRM:         t0:0x0000000000000026   t1:0x000000007fffffde   t2:0x0000000000000000   t3:0x0000000001007548
+[ 1438.310571] NVRM:         t4:0x0000000001007558   t5:0x000000000000000d   t6:0xfffffffffffffff6
+[ 1438.310571] NVRM:     Stack Trace:
+[ 1438.310572] NVRM:         0x0000000001006d46
+[ 1438.310572] NVRM:         0x0000000001006d3c
+[ 1438.310572] NVRM:     PC Trace:
+[ 1438.310573] NVRM:         0x0000000001006d46  0x0000000001006de0  0xffffffff9300fee8  0x0000000001006dd4  0x00000000010023d6
+[ 1438.310574] NVRM:         0x0000000001001f6a  0x00000000010010ac  0x00000000010010ca  0x00000000010010ba  0x0000000001001df4
+[ 1438.310574] NVRM:         0x00000000010010ac  0x00000000010010ca  0x00000000010010ba  0x0000000001002166  0x00000000010010f6
+[ 1438.310575] NVRM:         0x0000000001002156  0x00000000010010ac  0x000000000100211e  0x00000000010010f6  0x000000000100210a
+[ 1438.310575] NVRM:         0x00000000010010ac  0x0000000001001df4  0x00000000010010ac  0x00000000010010ca  0x00000000010010ba
+[ 1438.310576] NVRM:         0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca
+[ 1438.310576] NVRM:         0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba
+[ 1438.310577] NVRM:         0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca
+[ 1438.310578] NVRM:         0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba
+[ 1438.310578] NVRM:         0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca
+[ 1438.310579] NVRM:         0x00000000010010ba  0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba
+[ 1438.310579] NVRM:         0x00000000010010ca  0x00000000010010ba  0x00000000010010ca  0x00000000010010ba
+[ 1438.310580] NVRM:     Local I/O Register State:
+[ 1438.310580] NVRM:         0x01450800:0x00000000   0x01450900:0x00000000   0x01450a00:0x00000000   0x01450c00:0x00000000
+[ 1438.310581] NVRM:         0x01454a00:0x810400d2   0x01454b00:0x010800d0   0x01454c00:0x00080000   0x01400200:0x00000000
+[ 1438.310583] NVRM:     ------------[ end crash report ]------------
+[ 1438.310600] NVRM: GPU0 GSP RPC buffer contains function 73 (SET_REGISTRY) sequence 0 and data 0x0000000000000000 0x0000000000000000.
+[ 1438.310601] NVRM: GPU0 RPC history (CPU -> GSP):
+[ 1438.310601] NVRM:     entry function                     sequence data0              data1              ts_start           ts_end             duration actively_polling
+[ 1438.310602] NVRM:      0    73   SET_REGISTRY                   0 0x0000000000000000 0x0000000000000000 0x000661b80ba7de9e 0x0000000000000000           
+[ 1438.310604] NVRM:     -1    72   GSP_SET_SYSTEM_INFO            0 0x0000000000000000 0x0000000000000000 0x000661b80ba7de9a 0x0000000000000000           
+[ 1438.310606] NVRM: GPU0 RPC event history (CPU <- GSP):
+[ 1438.310606] NVRM:     entry function                     sequence data0              data1              ts_start           ts_end             duration during_incomplete_rpc
+[ 1438.310608] NVRM: kgspRcAndNotifyAllChannels_IMPL: RC all user channels for critical error 120.
+[ 1438.310621] NVRM: kgspHealthCheck_TU102: **********************************************************************************
+[ 1438.310624] NVRM: GspStatusQueueInit: msgqRxLink failed: -7, nvStatus 0x00000062, retries: 1095
+[ 1438.310627] NVRM: nvAssertOkFailedNoLog: Assertion failed: Reset required [NV_ERR_RESET_REQUIRED] (0x00000062) returned from GspStatusQueueInit(pGpu, &pKernelGsp->pRpc->pMessageQueueInfo) @ kernel_gsp_gh100.c:1383
+[ 1438.310644] NVRM: _kgspBootGspRm: unexpected WPR2 already up, cannot proceed with booting GSP
+[ 1438.310644] NVRM: _kgspBootGspRm: (the GPU is likely in a bad state and may need to be reset)
+[ 1438.310657] NVRM: RmInitAdapter: Cannot initialize GSP firmware RM
+[ 1438.310999] NVRM: iovaspaceDestruct_IMPL: 1 left-over mappings in IOVAS 0x2
+[ 1438.311007] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x40:2028)
+[ 1438.311863] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

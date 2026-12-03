@@ -1,0 +1,81 @@
+[    7.504985] nvidia: loading out-of-tree module taints kernel.
+[    7.504994] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    7.538566] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    7.540918] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   10.151167] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 09:20:05 UTC 2026
+[   10.222201] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x125efa000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x125efb000 argt=2 carve=0x0/0
+[   10.222286] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8a0da1772f80
+[   10.222294] NVRM: bf16_frts_fn: BF16: FRTS probe start
+[   10.245113] NVRM: bf16_frts_fn: BF16: FRTS GFWI seen i=228 ms=22 ver=56
+[   11.026169] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=0 key=1 ksp=ffff8a0d8a442808 md=ffff8a0da9000608
+[   11.026179] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS sysmem nz=3090/4096 hash=ff31b4558756423c
+[   11.026182] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS d0-15: 49574647 00000001 00000028 00000017 00000000 00000100 0000008c 00000044 00002700 0006fe00 00000000 00000000 00000000 00000000 00000000 00000000
+[   11.026183] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS d16-31: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   11.026185] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS va=ffffcfbf012ed000 pa=12dc00000
+[   11.026192] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk00 nz=3090 hash=ff31b4558756423c
+[   11.026198] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk01 nz=3329 hash=8b0f5e8f5ec36ce0
+[   11.026205] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk02 nz=3153 hash=77af16fd4a89cdf8
+[   11.026211] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk03 nz=3433 hash=7caa20e20c7cce6
+[   11.026218] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk04 nz=3955 hash=a6198e913e9dd805
+[   11.026224] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk05 nz=3686 hash=9d5d537f031275b0
+[   11.026231] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk06 nz=3763 hash=b7c77dbcfa36acfe
+[   11.026237] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk07 nz=2388 hash=db3efed2fb9168f2
+[   11.026244] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk08 nz=3000 hash=13522ab06e251111
+[   11.026250] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk09 nz=3164 hash=21657767f35fcff
+[   11.026257] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk10 nz=1920 hash=c325b8ec6548413
+[   11.026264] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk11 nz=0 hash=b43a063055adc383
+[   11.026270] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk12 nz=0 hash=b43a063055adc383
+[   11.026276] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk13 nz=0 hash=b43a063055adc383
+[   11.026283] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk14 nz=0 hash=b43a063055adc383
+[   11.026289] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk15 nz=0 hash=b43a063055adc383
+[   11.026296] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk16 nz=0 hash=b43a063055adc383
+[   11.026302] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk17 nz=1502 hash=b523d55cb0fc0be9
+[   11.026309] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk18 nz=3576 hash=b10e99051749682a
+[   11.026315] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk19 nz=4084 hash=e269b32faf38fdcc
+[   11.026322] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk20 nz=4087 hash=4d66e4a763c49af8
+[   11.026352] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk21 nz=4082 hash=be495c5ffae89fbc
+[   11.026357] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk22 nz=4076 hash=e67c260e05a21656
+[   11.026361] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk23 nz=4083 hash=24b1be3b7f57b62c
+[   11.026364] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk24 nz=4076 hash=58da4793ea835a7b
+[   11.026368] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk25 nz=4088 hash=fad4b566e2fb5439
+[   11.026371] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk26 nz=4083 hash=be8f41158974aad
+[   11.026374] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk27 nz=4076 hash=383250face2b9dcf
+[   11.026378] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk28 nz=4090 hash=5b362ecccabde5a6
+[   11.026381] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk29 nz=4087 hash=c1196708ba42c164
+[   11.026384] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk30 nz=4080 hash=abab79b6c1a20551
+[   11.026387] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk31 nz=4084 hash=58ece272ecf58b18
+[   11.026391] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk32 nz=4091 hash=7aca5bbfd991591d
+[   11.026394] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk33 nz=4080 hash=dfdb9af56a170fd8
+[   11.026397] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk34 nz=4082 hash=8814e63199e9193a
+[   11.026401] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk35 nz=4081 hash=2cc4694aea2f505
+[   11.026404] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk36 nz=4083 hash=bb2bbf88a6572f03
+[   11.026407] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk37 nz=4081 hash=a2a72b15827368b7
+[   11.026410] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk38 nz=4082 hash=8cc605ab26e44d04
+[   11.026414] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk39 nz=4084 hash=6808c4d67bb255b6
+[   11.026417] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk40 nz=4069 hash=65695ac4bf949e7b
+[   11.026420] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk41 nz=4093 hash=2d1edec1bd81ecff
+[   11.026423] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk42 nz=3307 hash=41846a28420870a2
+[   11.026427] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk43 nz=3555 hash=5d9d3020e20ea09c
+[   11.026430] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk44 nz=895 hash=80d1a14ec34ae33d
+[   11.026433] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk45 nz=466 hash=6e19d1a2138ca7bb
+[   11.026436] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk46 nz=212 hash=9a783766b385204d
+[   11.026440] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk47 nz=0 hash=b43a063055adc383
+[   11.026443] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk48 nz=0 hash=b43a063055adc383
+[   11.026446] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk49 nz=0 hash=b43a063055adc383
+[   11.026449] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk50 nz=0 hash=b43a063055adc383
+[   11.026453] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk51 nz=336 hash=74a408de3feed303
+[   11.026456] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk52 nz=1934 hash=5640e144babd608d
+[   11.026459] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk53 nz=4093 hash=a231ef2b60daaa7d
+[   11.026462] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk54 nz=4091 hash=c8e34465874f44ba
+[   11.026466] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk55 nz=4088 hash=59de4382aa1157f9
+[   11.026469] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk56 nz=4088 hash=1551f0352a6e6a2f
+[   11.026472] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk57 nz=3616 hash=93ad3ae27079b46e
+[   11.026475] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk58 nz=974 hash=a252e560630b4418
+[   11.026479] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk59 nz=759 hash=51eff3e67c810000
+[   11.026482] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk60 nz=842 hash=9ad534a8f0f9092d
+[   11.026485] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk61 nz=1367 hash=89b87c4d69490386
+[   11.026488] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk62 nz=1632 hash=6bf62bb4fd9465f9
+[   11.026492] NVRM: GPU0 kgspBootstrap_GH100: BF16: FRTS blk63 nz=195 hash=740ba9af7228f1fd
+[   13.247410] NVRM: bf16_frts_fn: BF16: FRTS probe done
+BAR0 0014dc = 00000000

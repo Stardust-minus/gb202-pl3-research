@@ -1,0 +1,15 @@
+[ 1388.572357] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[ 1388.574743] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[ 1391.175043] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 07:34:35 UTC 2026
+[ 1391.231263] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[ 1391.231280] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[ 1391.250442] NVRM: kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=21 val=0x4000000 wm=1\nNVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x142d51000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x142d52000 argt=2 carve=0x4000000/0\nNVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[ 1391.251089] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 2=0x40000000 applied
+[ 1391.251090] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x125840000 frtsS{off=0x0 sz=0} frtsV{off=0x40000000 sz=100000} args=0x142d50000
+[ 1391.294496] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[ 1392.072824] NVRM: kgspBootstrap_GH100: BF16SR: P63 ready bm=0x0
+[ 1392.072827] NVRM: bf16_fb_premap: BF16SR: P62 skip frts=0x0
+[ 1392.075624] NVRM: bf16_layout_probe: BF16SR: LAYOUT frts=0x7b5e00000+0x100000 sb=0x35000 sr=0x477f000 elf=0x7b164c000 nw=0x7a8cf0000+0x230000 wprStart=0x0 wprEnd=0x0 heap=0x0+0x8700000 gspFw=0x0 bin=0x0 fb=0x0
+[ 1392.075627] NVRM: bf16_layout_probe: BF16SR: ADDR oldA=0x7b20e4902 newB=0x7b2285902 oldApg=0x7b20e4000 newBpg=0x7b2285000
+[ 1392.094068] NVRM: kbifInitLtr_GB202: LTR is disabled in the hierarchy

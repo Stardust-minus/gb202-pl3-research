@@ -1,0 +1,3 @@
+[submodule "external/bf16"]
+	path = external/bf16
+	url = https://github.com/shuttie/bf16-unlock-blackwell-research

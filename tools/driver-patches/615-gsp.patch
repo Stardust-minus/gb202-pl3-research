@@ -1,0 +1,82 @@
+--- a/src/nvidia/src/kernel/gpu/gsp/arch/hopper/kernel_gsp_gh100.c
++++ b/src/nvidia/src/kernel/gpu/gsp/arch/hopper/kernel_gsp_gh100.c
+@@ -547,6 +547,48 @@
+     pGspFmcBootParams->bootGspRmParams.bIcuEnabled  = pGpu->getProperty(pGpu, PDB_PROP_GPU_ICU_COMPONENT_SUPPORTED);
+     pGspFmcBootParams->bootGspRmParams.bScrubCbcSr = gpuRequiresCbcSrScrub_HAL(pGpu);
+ 
++    {
++        NvU32 bf16Case = 0, bf16Val = 0;
++        if (osReadRegistryDword(pGpu, "BF16FmcCase", &bf16Case) == NV_OK &&
++            osReadRegistryDword(pGpu, "BF16FmcVal", &bf16Val) == NV_OK)
++        {
++            if ((bf16Case == 1) || (bf16Case == 3))
++            {
++                pGspFmcBootParams->bootGspRmParams.bIcuEnabled = (NvBool)bf16Val;
++            }
++            if ((bf16Case == 2) || (bf16Case == 3))
++            {
++                pGspFmcBootParams->bootGspRmParams.bScrubCbcSr = (NvBool)bf16Val;
++            }
++            if (bf16Case == 4)
++            {
++                pGspFmcBootParams->size = (NvU16)bf16Val;
++            }
++            if (bf16Case == 5)
++            {
++                pGspFmcBootParams->magic = bf16Val;
++            }
++            if (bf16Case == 6)
++            {
++                pGspFmcBootParams->reserved0 = (NvU16)bf16Val;
++            }
++            if (bf16Case == 7)
++            {
++                pGspFmcBootParams->bootGspRmParams.gspRmDescSize = bf16Val;
++            }
++            NV_PRINTF(LEVEL_ERROR, "BF16: FMC magic=%08x size=%u\n",
++                      pGspFmcBootParams->magic, (NvU32)pGspFmcBootParams->size);
++            NV_PRINTF(LEVEL_ERROR, "BF16: FMC descSize=0x%x descOff=0x%llx target=%u\n",
++                      pGspFmcBootParams->bootGspRmParams.gspRmDescSize,
++                      (unsigned long long)pGspFmcBootParams->bootGspRmParams.gspRmDescOffset,
++                      (NvU32)pGspFmcBootParams->bootGspRmParams.target);
++            NV_PRINTF(LEVEL_ERROR, "BF16: FMC case=%u val=%u icu=%u scrub=%u\n",
++                      bf16Case, bf16Val,
++                      (NvU32)pGspFmcBootParams->bootGspRmParams.bIcuEnabled,
++                      (NvU32)pGspFmcBootParams->bootGspRmParams.bScrubCbcSr);
++        }
++    }
++
+     pGspFmcBootParams->gspRmParams.bootArgsOffset = memdescGetPhysAddr(pKernelGsp->pLibosInitArgumentsDescriptor, AT_GPU, 0);
+     pGspFmcBootParams->gspRmParams.target = _kgspMemdescToDmaTarget(pKernelGsp->pLibosInitArgumentsDescriptor);
+ 
+@@ -1050,6 +1092,11 @@
+     else if (gpuCheckGspFmcErrorCode_HAL(pGpu))
+     {
+         gpuReportGspFmcErrorCode_HAL(pGpu);
++        /* BF16: dump on FMC error */
++        if (pKernelFsp != NULL && pKernelFsp->getProperty(pKernelFsp, PDB_PROP_KFSP_GSP_MODE_GSPRM))
++        {
++            kfspDumpDebugState_HAL(pGpu, pKernelFsp);
++        }
+         return NV_ERR_NOT_READY;
+     }
+     else if ((mailbox0 = kflcnRegRead_HAL(pGpu, pKernelFalcon, NV_PFALCON_FALCON_MAILBOX0)) != 0)
+@@ -1097,6 +1144,18 @@
+ 
+     NV_PRINTF(LEVEL_INFO, "GSP FW RM ready.\n");
+ 
++    {
++        NvU32 bf16Dump = 0;
++        if (pKernelFsp != NULL &&
++            osReadRegistryDword(pGpu, "BF16Dump", &bf16Dump) == NV_OK &&
++            bf16Dump == 1 &&
++            pKernelFsp->getProperty(pKernelFsp, PDB_PROP_KFSP_GSP_MODE_GSPRM))
++        {
++            NV_PRINTF(LEVEL_ERROR, "BF16: healthy-state dump\n");
++            kfspDumpDebugState_HAL(pGpu, pKernelFsp);
++        }
++    }
++
+     return status;
+ }
+ 
