@@ -42,6 +42,10 @@ could read FMC plaintext or patch the loaded FMC/GSP-RM image. A read of a
 non-sensitive vidmem page is the falsifier; a WPR2 read can trigger a security
 fault and must be treated as medium risk.
 
+**Result (2026-12-03).** Closed on GB202/580.173.02: `0x22 [1]` times out,
+`0x8443c0` and `0x84412c` read `0xbadf4100`, and `OfaFalcon` fails at its
+HWCFG read. No WPR2 access was attempted.
+
 ### PRC (`NVDM 0x13`) over MNOC and the BAR0 firewall
 
 The nova-core docs define PRC as FSP knobs; `gpu-admin-tools` implements the
@@ -55,6 +59,12 @@ written, state surviving cleanup and a power cycle, stale WPR2), but shuttie
 issue #5 notes the 595 driver never sends PRC; it is a single private-harness
 data point. Read-only knob enumeration is the safe first step; knob writes and
 CC mode are persistent-state risks on the rented card.
+
+**Result (2026-12-03).** PRC over MNOC works on GB202/580.173.02, both with
+the driver loaded and pre-driver. Knobs 0–43 answer; 44–47 (`PPCIE`, `CECA`)
+return `0x1e3`. Values: `CCM/CCD=0`, `BAR0_DECOUPLER=0`, `ALLOW_INB` knobs
+5/7/9/35 = 1, `FORCE_RESET_COUPLING=1`, knob 41 = 1. The knob set has no
+rate/feature knob; writes were not attempted.
 
 ### INFOROM (`NVDM 0x17`)
 

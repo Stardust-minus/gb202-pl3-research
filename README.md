@@ -32,8 +32,10 @@ redirection was never tested), the **radix3 ELF/manifest structural parsing**
 sweep (C3), and **FSP message-parser fuzzing** (C13). A supplementary pass
 (2026-12-03) also found host-reachable FSP command surfaces the production
 driver never uses — FBDMA (`NVDM 0x22`) plus OFA falcon DMA, PRC knobs over
-MNOC, and INFOROM `0x17` — but none is known to reach FEAT. See
-[`docs/open-items.md`](docs/open-items.md).
+MNOC, and INFOROM `0x17` — but none is known to reach FEAT. FBDMA/OFA was
+tested on GB202 and is closed (`0x22` times out; `0x8443c0`/`0x84412c` read
+`0xbadf4100`); PRC knob reads work, but the knob set has no rate/feature
+knob. See [`docs/open-items.md`](docs/open-items.md).
 
 ## What this adds over bf16
 

@@ -154,6 +154,15 @@ Bench and stacks: see [`bench-setup.md`](bench-setup.md).
   trust state but do not reach the GPU's PL3 gate.
 - Evidence: `docs/kexec-unsigned-modules.md`, `docs/sb-attribute-block.md`.
 
+### 15. FBDMA / OFA falcon DMA (2026-12-03)
+
+- FSP `0x22 [1]` (FBDMA enable) gets no response over the MNOC management
+  path on GB202/580.173.02 (`GpuRpcTimeout`).
+- `0x8443c0` and the OFA falcon register `0x84412c` read `0xbadf4100`
+  (blocked/unsupported); the OFA falcon cannot be initialized.
+- The host-admin DMA path is closed on this card; no WPR2 access was attempted.
+- Evidence: `logs/prc-sweep-2026-12-03.txt`; lab-log `补25`.
+
 ## Remaining / untested
 
 These are the items that were on the final strategy list and never executed,
@@ -169,8 +178,8 @@ conclusion.
 | COT `frtsSysmemSize` | 3–5% | 0.5 day | Only the fixed 1 MiB sysmem FRTS was run; the size is host-set and the FSP is the PL3 consumer. |
 | `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
 | SR radix3 PTE tampering | 4–7% | 1–2 days | The descriptor HMAC does not cover the page table; redirect restored pages. |
-| FBDMA (`0x22`) + OFA DMA | 3–6% | 0.5–1 day | New host DMA to vidmem; WPR2 access is the falsifier. |
-| PRC/MNOC knob surface | 1–3% | hours | Read-only knob enumeration; no rate knob; writes are persistent-state risk. |
+| FBDMA (`0x22`) + OFA DMA | — | tested | 2026-12-03: `0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`; closed. |
+| PRC/MNOC knob surface | 1–3% | write untested | Reads work on GB202 (0–43 answer; 44–47 `0x1e3`); no rate knob; writes are persistent-state risk. |
 | INFOROM `0x17` | 1–3% | hours | Correct framing; read-only first; writes are a bricking risk. |
 | 620 flags / SEC2 side-load | 1–3% | days | PL2. |
 | UEFI variables | 2–4% | 1 day | Host side; does not reach FEAT. |

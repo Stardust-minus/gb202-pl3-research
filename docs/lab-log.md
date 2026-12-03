@@ -879,3 +879,16 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 **台架恢复（供未来）**：host qemu kill→vfio-pci unbind→`echo 1 > /sys/bus/pci/devices/0000:01:00.0/reset`（FLR）→`sh /root/vm/vmup.sh`；guest `sudo mount -t 9p -o trans=virtio,version=9p2000.L hostnv /mnt/hostnv`，`sudo sh /mnt/hostnv/wprrun580.sh 0 0x0 0x0 <tag> 0`（580 stock）。注意：Kbuild 增量重建可能把 `nvidia.ko` 截成 0 字节（insmod EINVAL/缺 vermagic）——删 `kernel-open/{nvidia.ko,nvidia.o,nvidia.mod.*,.nvidia.*.cmd}` 重链；WPR2-up 脏态（`_kgspBootGspRm: unexpected WPR2 already up`）需 host FLR。
 
 **关键工具**：host share `/root/nv/`（`wprrun580.sh`、`c20run.sh`、`c20run580.sh`、`patch580_fmcrace.py`、`fspch.c`、`fsplog.c`、`run595dump.sh`）；guest `/root/fspcmd`、`/root/src580|src595|src615`；本地 `/root/research/gb202/`（`vm-lab.md`、`fsp-rpc-notes.md`、`prior-art-audit-shuttie.md`、`frts_gb202.bin` 等）。
+
+## 2026-12-03（补25）：NVIDIA gpu-admin-tools 复核——PRC 在 GB202 上可用；FBDMA/OFA 关闭
+
+- **背景**：收束后做了一次公开资料复核（NVIDIA `gpu-admin-tools`、nova-core FSP/PRC 文档、shuttie #4/#5、nv-uefi Blackwell status），发现三处 host 可达的 FSP 命令面：FBDMA（NVDM 0x22）+ OFA falcon DMA、PRC（NVDM 0x13）knob、INFOROM（NVDM 0x17）。三者都不在 595 驱动的使用范围里。台架仍可用，先做只读验证。
+- **台架**：host `sh /root/vm/cleanboot.sh` 干净启动（qemu kill→vfio unbind→FLR→vmup→guest 无 nvidia 驱动、9p 已挂）；guest `00:02.0` 10de:2b85。工具放在 host share `/root/nv/gpu-admin-tools`（9p 内 `/mnt/hostnv/gpu-admin-tools`）。脚本 `prc_probe.py` 直接用工具的 `Gpu`/`FspRpc`；Blackwell 路径走 MNOC port 0（base `0x8f1e00`），NVDM `0x13`、子命令 `0x0c` 读 knob；`fbdma_probe.py` 复用同一 `FspRpc`。
+- **PRC 结果（干净态与 580 驱动加载态完全一致）**：knob 0–43 全部有应答；44–47（PPCIE/CECA）返回 `0x1e3`（invalid knob）。
+  - 值：0=0；1–5=1；6=0；7=1；8=0；9=1；10=0；11–36=1；37–40=0；41=1；42=0；43=1。
+  - 具体：`CCM/CCD=0`（CC off）；`BAR0_DECOUPLER=0`（BAR0 firewall off）；`CCM/CCD/BAR0_DECOUPLER` 的 `ALLOW_INB`=1；`FORCE_RESET_COUPLING=1`；knob 41=1（nova 文档的 vGPU mode，GeForce 上值/语义需谨慎，不能直接当“已开 vGPU”）。
+  - 原始命令：`sudo python3 /mnt/hostnv/prc_probe.py $(seq 0 47)`；日志见 `logs/prc-sweep-2026-12-03.txt`。
+- **意义**：FSP management partition 在 GB202 上真实存在且 host 可读；#1442 的 PRC 应答不是纯私 harness 幻觉。但 knob 集是 CC/PCIe 配置，**没有 rate/feature knob**，不能直接写 FEAT；写路径（active 0x2 / persistent 0x3）未做，CC/BAR0 写有持久化/变砖风险。
+- **FBDMA/OFA 负结果**：同一 FSP RPC 发 `0x22 [1]` → `GpuRpcTimeout`（无应答）；`0x8443c0=0xbadf4100`；OFA falcon `0x844100` 的 `0x84412c` 读回 `0xbadf4100`，`OfaFalcon` 在 HWCFG 读取处失败。**FBDMA/OFA 线关闭**（至少在这张 GB202 + 当前 FSP 状态）；0x22 在该 FSP 上很可能未实现/被禁用。未尝试任何 WPR2 DMA。
+- **结论**：新增 host-FSP 命令面里，PRC 是真实可用的信息面，但不是 FEAT 路径；FBDMA 是干净负结果。直捣 PL3 的剩余面回到 SR 页表（PTE）/C3/C13。
+- **文件**：`/root/nv/gpu-admin-tools`、`/root/nv/prc_probe.py`、`/root/nv/fbdma_probe.py`；台架现处于 cleanboot 无驱动态。

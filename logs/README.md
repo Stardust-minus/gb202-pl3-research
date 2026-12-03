@@ -49,6 +49,12 @@ The clean-state C20 scan: `dmesg_c20_c20d30.log` is the 30 ms flip before the
 FSP COT response (hash failure), `dmesg_c20_c20d150.log` is a flip after the
 response (clean `P63` boot).
 
+## prc/
+
+- `prc-sweep-2026-12-03.txt` — NVIDIA gpu-admin-tools PRC knob sweep over
+  FSP MNOC on GB202/580.173.02 (clean boot), plus the FBDMA/OFA negative
+  result (`0x22` timeout; `0x8443c0`/`0x84412c` = `0xbadf4100`).
+
 ## misc/
 
 Early probe logs (`dmesg_fsp1`, `dmesg_c0clean`, `dmesg_c0`, `dmesg_c0_0_0`).

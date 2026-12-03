@@ -41,7 +41,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | 补23 | 580 WprMeta/ACR matrix | All bounds present; the older FMC is not looser; CLOSED(−) |
 | 补24 | C20 clean-state scan | No post-hash/pre-consume window; final PL3 software surface closed |
 | Conclusion | Final assessment | No reachable PL3 write path; C13 remains untested (needs sacrificial card) |
-| Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA `0x22`/OFA DMA, PRC knobs over MNOC, INFOROM `0x17` identified; SR PTE redirection untested |
+| Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA/OFA closed (`0x22` timeout, `0xbadf4100`); PRC reads work (knobs 0–43); SR PTE redirection untested |
 
 ## Surface status
 
@@ -72,8 +72,8 @@ a path; **UNTESTED**; **PARTIAL**.
 | COT `frtsSysmemSize` | UNTESTED | Size never varied; 3–5% |
 | `sizeOfBootloader` boundary | PARTIAL | 0x100000 → `0xb`; 16–256 MiB not swept |
 | SR radix3 PTE tampering | UNTESTED | Descriptor HMAC does not cover the page table; 4–7% |
-| FBDMA (`0x22`) + OFA DMA | UNTESTED | New host DMA to vidmem; WPR2 access is the falsifier; 3–6% |
-| PRC/MNOC knob surface | UNTESTED | Read-only enumeration first; no rate knob; 1–3% |
+| FBDMA (`0x22`) + OFA DMA | CLOSED(−) | `0x22` timeout; `0x8443c0`/`0x84412c` = `0xbadf4100` |
+| PRC/MNOC knob surface | PARTIAL | Knobs 0–43 answer; 44–47 `0x1e3`; no rate knob; writes untested |
 | INFOROM `0x17` | UNTESTED | Correct framing; read-only first; 1–3% |
 | 620 flags / SEC2 side-load | UNTESTED | PL2; 1–3% |
 | UEFI variables | UNTESTED | Host side; 2–4% |
