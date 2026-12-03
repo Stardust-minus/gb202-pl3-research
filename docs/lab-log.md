@@ -925,3 +925,10 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **关键先例**：#1442 的 COT version/size 系列让 PRC 停止应答、留下跨断电的 stale WPR2——这是 FSP fuzz 的“卡损”原型。FSP 是 ROM，无法打补丁/恢复；坏状态只能断电（我们没有）。
 - **安全规则**（若将来有牺牲卡/断电窗口）：① 一次 boot 一条消息；② 只发 well-formed 读命令，长度只做 ±小步；③ 不碰 COT length/version/hash、PRC 写、CC、INFOROM 写、FW_UPDATE/HULK、clock boost 参数；④ 任何非 `0x1e3`/`0x153` 的错误立即停；⑤ 每步前 host FLR+vmup，失败 stock boot 恢复。
 - **结论**：本卡不做 FSP 消息 fuzz；C13 等牺牲卡。若还要 fuzz，选 **C3/FMC 结构字段**（VM-only、boot 失败、无 FSP 持久状态），每次一个字段，失败 stock/FLR 恢复。SR pre-save 受控页变体价值低，不做。
+
+## 2026-12-03（补28）：C3 manifest 结构 + COT frtsSysmemSize——manifest 也是认证先行；size/offset=0 被忽略
+
+- **C3 manifest**：595 `rm.elf` manifest 项在 file `0x6d5d0`（名字），offset@`0x6d5f0`=`0x122000`，size@`0x6d5f8`=`0xdcd000`（0x6d000 基准；`vgpu`@`0x6d6c0`、`mnoc`@`0x6d790`、`bindata`@`0x6d860`）。改 `rm.elf` offset `0x122000→0x123000`（mf1）和 size `0xdcd000→0x1000000`（mf2）→ 都是 `0xaff info 0xb`，与字节 flip/`e_phoff` 同时序（~0.27 s）。manifest 与 ELF header 一样在认证后才用；C3 结构 pre-auth 面基本关闭。仅剩 `e_phnum/p_memsz/p_offset` 等未变字段，仍在 image hash 内；唯一的 pre-auth 字段是 WprMeta 的 radix3 pointer/size（已测 `0x83e`/`0x9e`）。
+- **COT frtsSysmemSize**：580 源码加 `case 8`（`BF16_COT_VARY=8`，`BF16_COT_VALUE=0x200000`）；`BF16FrtsSys=1` 传入但 580 源无 sysmem FRTS 分配（日志 `frtsS{off=0x0 sz=200000}`）。FSP 接受 COT（`SEND_DONE st=0`），GSP-RM `P63 ready`——**offset=0 时 FSP 忽略非零 size，不做 sysmem staging**。595 的有效 offset（`BF16FrtsSys=1`）未再跑 size override；消费者至多 GSP-RM，价值低。
+- **构建坑**：580 `make modules` 首次 modpost 报 `kgsp*_GH100 undefined`（stale `kernel_gsp_gh100.c` object；只删 kernel-open 对象不够），`touch kernel_gsp_gh100.c` 后重链成功。580 源现在 `BF16_COT_VARY=8/0x200000`；后续 stock 580 测试前要改回/重编。
+- **日志**：`logs/595/dmesg_c3_mf1.log`、`dmesg_c3_mf2.log`；`logs/wpr580/dmesg_cot8a.log`。

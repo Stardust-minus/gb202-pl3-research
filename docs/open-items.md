@@ -125,11 +125,15 @@ byte flip; the bootloader hashes the whole image before touching the ELF
 structure.
 
 **Result (2026-12-03, 595.99.02).** A byte flip in `rm.elf` code (file
-`0x190040`) gives `0xaff` info `0xb`, and changing `e_phoff` (file `0x18f060`,
+`0x190040`) gives `0xaff` info `0xb`; changing `e_phoff` (file `0x18f060`,
 `0x40` → `0x80`) gives the **same** `0xaff` info `0xb` at the same ~0.27 s
-after boot-params. The GSP-RM image is authenticated before the ELF header is
-used; the ELF-header pre-auth hypothesis is falsified for this field. The
-manifest and the remaining ELF fields are untested.
+after boot-params. The manifest `rm.elf` offset (`0x6d5f0`, `0x122000` →
+`0x123000`) and size (`0x6d5f8`, `0xdcd000` → `0x1000000`) also give the
+same `0xaff` info `0xb`. The GSP-RM image is authenticated before the ELF
+header or manifest is used; the structural pre-auth hypothesis is falsified
+for every field tested. The only pre-auth fields are the WprMeta radix3
+pointer/size, already tested (`0x83e`/`0x9e`). C3 is effectively closed for
+structural pre-auth parsing.
 
 **Risk.** VM-only; the failure class is the same as the WprMeta matrix
 (clean `0xaff`/`0xb`, retries, `vmup` between runs). No FSP service is sent,
@@ -196,6 +200,12 @@ image there. Vary the host-set size and pointer, alone and combined with
 `bInstInSysMode=1`, and watch for FMC staging of GSP images into
 host-readable sysmem. The observed consumer of the image was at most GSP-RM
 (PL2), so the expected value is limited.
+
+**Result (2026-12-03, 580).** Setting `frtsSysmemSize=0x200000` with
+`frtsSysmemOffset=0` is accepted (`SEND_DONE st=0`, GSP-RM `P63`); the FSP
+ignores the size when the offset is zero, so no sysmem staging occurs. The
+595 valid-offset path (`BF16FrtsSys=1`) was not re-run with a size override;
+the known consumer is at most GSP-RM, so the remaining value is low.
 
 ## Lower-value residuals
 

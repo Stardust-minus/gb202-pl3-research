@@ -1,0 +1,23 @@
+[  592.974276] nvidia: loading out-of-tree module taints kernel.
+[  592.974286] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[  593.017449] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[  593.020137] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[  595.620480] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 12:23:34 UTC 2026
+[  595.692322] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x13472d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x13472e000 argt=2 carve=0x0/0
+[  595.692474] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8b53c7058000
+[  595.772503] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[  596.001435] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  596.001521] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x13472d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x13472e000 argt=2 carve=0x0/0
+[  596.001650] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8b53c705af80
+[  596.081669] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[  596.311042] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  596.311061] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x13472d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x13472e000 argt=2 carve=0x0/0
+[  596.618984] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  596.619000] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x13472d000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x13472e000 argt=2 carve=0x0/0
+[  596.927041] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[  596.927092] NVRM: GPU0 kgspInitRm_IMPL: Max GSP-RM boot attempts exceeded: 4/4
+[  596.927116] NVRM: GPU0 RmInitAdapter: Cannot initialize GSP firmware RM
+[  596.928192] NVRM: GPU0 iovaspaceDestruct_IMPL: 1 left-over mappings in IOVAS 0x2
+[  596.928206] NVRM: GPU 0000:00:02.0: RmInitAdapter failed! (0x62:0x55:2168)
+[  596.929486] NVRM: GPU 0000:00:02.0: rm_init_adapter failed, device minor number 0

@@ -43,6 +43,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | Conclusion | Final assessment | No reachable PL3 write path; C13 remains untested (needs sacrificial card) |
 | Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA/OFA closed (`0x22` timeout, `0xbadf4100`); PRC reads work (knobs 0–43); SR pre-save swap accepted; post-save swap `0xa73` |
 | SR/C3 probes (2026-12-03) | SR radix3 PTE; C3 `rm.elf` structure | pre-save PTE swap accepted; post-save swap rejected with `0xa73`; `e_phoff` mutation `0xaff` |
+| C3 manifest / COT (2026-12-03) | `rm.elf` manifest offset/size; COT `frtsSysmemSize` | manifest mutations `0xaff` (auth-first); size `0x200000` with offset 0 accepted/ignored |
 
 ## Surface status
 
@@ -67,10 +68,10 @@ a path; **UNTESTED**; **PARTIAL**.
 | 580 WprMeta/ACR matrix | CLOSED(−) | No missing bounds |
 | C20 container race | CLOSED(−) | Atomic verification/consumption |
 | C13 FSP parser fuzz | UNTESTED (risk-gated) | P(success) 2–4%, P(card needs power cycle) 10–25%; needs sacrificial card |
-| C3 radix3 ELF/manifest structure | PARTIAL | `e_phoff` is auth-first (`0xaff`); manifest/other fields untested |
+| C3 radix3 ELF/manifest structure | CLOSED(−) | `e_phoff`, manifest offset and manifest size all `0xaff`; auth-first |
 | Crash queue PA | UNTESTED | `sysmemAddrOfCrashReportQueue`; 2–4% |
 | `gspRmDescOffset` page crossing | UNTESTED | 1–3% |
-| COT `frtsSysmemSize` | UNTESTED | Size never varied; 3–5% |
+| COT `frtsSysmemSize` | PARTIAL | `size=0x200000` with `offset=0` accepted; valid-offset path untested |
 | `sizeOfBootloader` boundary | PARTIAL | 0x100000 → `0xb`; 16–256 MiB not swept |
 | SR radix3 PTE tampering | UNTESTED | Descriptor HMAC does not cover the page table; 4–7% |
 | FBDMA (`0x22`) + OFA DMA | CLOSED(−) | `0x22` timeout; `0x8443c0`/`0x84412c` = `0xbadf4100` |

@@ -173,10 +173,10 @@ conclusion.
 | Item | Estimate | Cost | Note |
 |---|---|---|---|
 | C13 FSP message-parser fuzz | ~2–4% | days | Risk-gated: P(card needs power cycle) ~10–25%, coefficient ~3–10; #1442 shows COT fuzzing can leave persistent PRC/WPR2 state. Read-only PRC only; needs a sacrificial card. |
-| C3 radix3 ELF/manifest structural sweep | PARTIAL | e_phoff is auth-first (`0xaff`); manifest/other fields untested. |
+| C3 radix3 ELF/manifest structural sweep | CLOSED(−) | `e_phoff`, manifest offset and manifest size all auth-first (`0xaff` info 0xb); structural pre-auth parsing falsified. |
 | WprMeta crash queue PA | 2–4% | 0.5 day | `sysmemAddrOfCrashReportQueue` points at a host buffer; may leak FMC state or give a fault PC; not a FEAT path by itself. |
 | `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |
-| COT `frtsSysmemSize` | 3–5% | 0.5 day | Only the fixed 1 MiB sysmem FRTS was run; the size is host-set and the FSP is the PL3 consumer. |
+| COT `frtsSysmemSize` | PARTIAL | `size=0x200000` with `offset=0` accepted/ignored; valid-offset path untested; 3–5% dropped. |
 | `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
 | SR radix3 PTE tampering | PARTIAL | Pre-save swap accepted; post-save swap rejected with FMC `0xa73`; simple redirect closed. |
 | FBDMA (`0x22`) + OFA DMA | — | tested | 2026-12-03: `0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`; closed. |

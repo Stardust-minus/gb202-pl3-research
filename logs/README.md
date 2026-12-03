@@ -28,7 +28,8 @@ mostly repeated `0xBADF4100` NVRM spam from the dirty state; the lab log
 `sizeOfBootloader`; case 12 = bootloader manifest; case 13 = signature
 pointer; case 15 = radix3 pointer; case 16 = radix3 size). Cases 26–28 and the
 first case-20 run are polluted by the WPR2-up dirty state; the clean re-runs
-are included.
+are included. `dmesg_cot8a.log` is the 2026-12-03 COT `frtsSysmemSize`
+override (`0x200000` with offset 0; accepted, GSP-RM `P63`).
 
 ## 595/
 
@@ -39,7 +40,9 @@ the `pmuReservedSize` variants (`c29v0*`). The 595 runner uses the same
 SR/C3 probes are `dmesg_srpte1.log` (pre-save PTE swap, resume succeeds),
 `dmesg_srres2.log` (resume print-only control), `dmesg_srres1.log`
 (resume-time swap, FMC `0xa73`), `dmesg_flip1.log` (`rm.elf` byte flip,
-`0xaff`) and `dmesg_phoff80.log` (`e_phoff` mutation, `0xaff`).
+`0xaff`), `dmesg_phoff80.log` (`e_phoff` mutation, `0xaff`),
+`dmesg_c3_mf1.log` (manifest `rm.elf` offset mutation, `0xaff`) and
+`dmesg_c3_mf2.log` (manifest `rm.elf` size mutation, `0xaff`).
 
 ## 615/
 

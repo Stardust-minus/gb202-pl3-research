@@ -1,0 +1,22 @@
+[  718.210527] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[  718.212914] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=io+mem
+[  720.814249] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  580.173.02  Release Build  (root@bf16vm)  Thu Dec  3 12:37:43 UTC 2026
+[  720.880135] NVRM: kbusInitRegistryOverrides: BF16: static BAR1 forced ENABLE
+[  720.880142] NVRM: kbusConstructEngine_IMPL: BF16: kbusConstruct ran type=1
+[  720.899028] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE launch started=0
+[  720.899034] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE desc codeOff=0xf200 manifest=0x0 off=0xf200
+[  720.899192] NVRM: kgspPopulateWprMeta_GH100: BF16: RACE thr=FFFF8B53C0880000
+[  720.899201] NVRM: kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x134085000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x134086000 argt=2 carve=0x0/0\n
+[  720.899215] NVRM: bf16_race_fn: BF16: RACE entered
+[  720.899227] NVRM: bf16_race_get_keys: BF16: RACE keys run=0 us=36000 off=0xf200 n=1 mask=0x1 rev=0
+[  720.899229] NVRM: bf16_race_fn: BF16: RACE off
+[  720.899646] NVRM: kgspBootstrap_GH100: BF16: SEND_ENTER
+[  720.899649] NVRM: kfspSendBootCommands_GH100: BF16: COT VARY 8=0x200000 applied
+[  720.899650] NVRM: kfspSendBootCommands_GH100: BF16: COT ver=2 size=35c fmc=0x14cec0000 frtsS{off=0x0 sz=200000} frtsV{off=0x1c00000 sz=100000} args=0x134084000
+[  720.945865] NVRM: kgspBootstrap_GH100: BF16: SEND_DONE st=0
+[  722.060350] NVRM: kgspBootstrap_GH100: BF16SR: P63 ready bm=0x0
+[  722.060353] NVRM: bf16_fb_premap: BF16SR: P62 skip frts=0x0
+[  722.063608] NVRM: bf16_layout_probe: BF16SR: LAYOUT frts=0x7f4200000+0x100000 sb=0x35000 sr=0x477f000 elf=0x7efa4c000 nw=0x7e70f0000+0x230000 wprStart=0x0 wprEnd=0x0 heap=0x0+0x8700000 gspFw=0x0 bin=0x0 fb=0x0
+[  722.063611] NVRM: bf16_layout_probe: BF16SR: ADDR oldA=0x7f04e4902 newB=0x7f0685902 oldApg=0x7f04e4000 newBpg=0x7f0685000
+[  722.082255] NVRM: kbifInitLtr_GB202: LTR is disabled in the hierarchy
