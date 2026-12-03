@@ -172,7 +172,7 @@ conclusion.
 
 | Item | Estimate | Cost | Note |
 |---|---|---|---|
-| C13 FSP message-parser fuzz | ~2–4% | days | Not run: a bad parser state may need a power cycle; the rented card had no remote power-cycle path. |
+| C13 FSP message-parser fuzz | ~2–4% | days | Risk-gated: P(card needs power cycle) ~10–25%, coefficient ~3–10; #1442 shows COT fuzzing can leave persistent PRC/WPR2 state. Read-only PRC only; needs a sacrificial card. |
 | C3 radix3 ELF/manifest structural sweep | PARTIAL | e_phoff is auth-first (`0xaff`); manifest/other fields untested. |
 | WprMeta crash queue PA | 2–4% | 0.5 day | `sysmemAddrOfCrashReportQueue` points at a host buffer; may leak FMC state or give a fault PC; not a FEAT path by itself. |
 | `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |

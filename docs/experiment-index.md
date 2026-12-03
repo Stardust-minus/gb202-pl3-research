@@ -66,7 +66,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | 620 stack | CLOSED(−) | FSP/GSP ROM immutable |
 | 580 WprMeta/ACR matrix | CLOSED(−) | No missing bounds |
 | C20 container race | CLOSED(−) | Atomic verification/consumption |
-| C13 FSP parser fuzz | UNTESTED | Needs sacrificial card / power cycle |
+| C13 FSP parser fuzz | UNTESTED (risk-gated) | P(success) 2–4%, P(card needs power cycle) 10–25%; needs sacrificial card |
 | C3 radix3 ELF/manifest structure | PARTIAL | `e_phoff` is auth-first (`0xaff`); manifest/other fields untested |
 | Crash queue PA | UNTESTED | `sysmemAddrOfCrashReportQueue`; 2–4% |
 | `gspRmDescOffset` page crossing | UNTESTED | 1–3% |

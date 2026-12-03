@@ -141,7 +141,7 @@ offsets reported in the lab log (`.fwimage` at 0x40; module ELFs at 0x177040,
 0x195040, 0x11c0040, 0x12db040; `rm.elf` at 0x1a1040). The 595 package has
 the same modules at different offsets (see `reports/sec-parsers.md` §C3).
 
-## C13 — FSP message-parser fuzz (~2–4%)
+## C13 — FSP message-parser fuzz (~2–4%; risk-gated)
 
 **Why it is interesting.** The host controls the TX length and most of the
 EMEM payload; the FSP is the most privileged software in the chain and parses
@@ -157,6 +157,20 @@ sacrificial card".
 with bounded, well-formed-but-edge-case messages (CAPS subcommands, INFOROM
 tags, ROMREAD ranges, MCTP/SEID variants), one message per boot, and a
 recovery loop. Do not send FW_UPDATE/HULK payloads to a card you cannot lose.
+
+**Risk coefficient (2026-12-03).** On the only card the expected value is
+negative. For an aggressive FSP campaign (transport lengths, COT/PRC/INFOROM
+edge cases), P(useful PL3 finding) is ~2–4%, while P(a state that needs a
+power cycle) is ~10–25%; the coefficient P(harm)/P(success) is roughly 3–10.
+Issue #1442 is the precedent: a COT version/size series left PRC silent and a
+stale WPR2 state that survived a power cycle. Read-only PRC knob enumeration
+is the safe subset (already done); malformed lengths and PRC knob writes are
+not. FW_UPDATE/HULK/fuses/flash and persistent PRC/CC knobs are excluded.
+The safer fuzz target is the FMC/C3 field sweep (VM-only, boot failures, no
+FSP persistent state), with P(success) ~3–6% and P(harm) ~2–5%; even there,
+run one field per boot with a recovery loop. A sacrificial card or a remote
+power-cycle path changes the C13 calculus and is a prerequisite for a real
+campaign.
 
 ## WprMeta crash queue PA (2–4%)
 

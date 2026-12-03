@@ -906,3 +906,22 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **C3 e_phoff**：595 `rm.elf` 在 file `0x18f040`，`e_phoff`@`0x18f060`；stock `0x40`→`0x80`。控制：`rm.elf` 代码内一字节 flip@`0x190040` → `0xaff info 0xb`（BOOTPARAMS 后 ~0.27 s）；`e_phoff=0x80` → 同样 `0xaff info 0xb`、同样时序。GSP-RM image 先认证/哈希，ELF header 结构在认证前不被消费；C3 的 ELF-header pre-auth 假设在该字段上被否证。manifest/其他结构字段仍未测。
 - **台架**：suspend/resume 后 9p 会 hang（`ls /mnt/hostnv` D 态），两次用 host `cleanboot.sh` 恢复；后续脚本走 ssh stdin 或 `/tmp`，不要依赖 9p。0xa73 的 resume 失败不 hang，guest 可继续。
 - **日志**：`logs/595/dmesg_srpte1.log`、`dmesg_srres2.log`、`dmesg_srres1.log`、`dmesg_flip1.log`、`dmesg_phoff80.log`；patch 脚本 `tools/driver-patches/apply/patch595_srpte.py` / `patch595_srresume.py`。
+
+## 2026-12-03（补27）：fuzz 风险系数——FSP 消息 fuzz 负期望；C3/FMC 是更安全的 fuzz 面
+
+- **定义**：风险系数 = P(不可恢复卡损/需断电) / P(有用 PL3 结果)。只有一张租卡、且不能断电时，系数 >1 就是负期望。
+- **表面与估计**（主观、单次 campaign）：
+
+| 面 | P(成功) | P(卡损/需断电) | 系数 | 结论 |
+|---|---:|---:|---:|---|
+| FSP C13：transport length/COT/PRC/INFOROM 边界（含写/持久化） | 2–4% | 10–25% | 3–10 | 不做 |
+| FSP 只读边界（PRC 非法 knob ID、CAPS/ROMREAD 读） | 0.5–1% | 0.5–2% | 1–4 | knob 枚举已做；继续价值低 |
+| PRC 持久化写 / CC / BAR0 decoupler | <1% | 20–40% | >20 | 绝不做 |
+| INFOROM 写 / FW_UPDATE / HULK / clock boost 边界 | <1% | 10–30% | >10 | 绝不做 |
+| FMC/C3 manifest/ELF 结构字段 | 3–6% | 2–5% | 0.5–1.5 | 若继续 fuzz，选这个 |
+| SR pre-save 受控页 redirect | 1–3% | 1–3% | ~1 | 难/低值 |
+| GSP-RM（PL2）parser | — | 1–3% | — | 到不了 PL3 |
+
+- **关键先例**：#1442 的 COT version/size 系列让 PRC 停止应答、留下跨断电的 stale WPR2——这是 FSP fuzz 的“卡损”原型。FSP 是 ROM，无法打补丁/恢复；坏状态只能断电（我们没有）。
+- **安全规则**（若将来有牺牲卡/断电窗口）：① 一次 boot 一条消息；② 只发 well-formed 读命令，长度只做 ±小步；③ 不碰 COT length/version/hash、PRC 写、CC、INFOROM 写、FW_UPDATE/HULK、clock boost 参数；④ 任何非 `0x1e3`/`0x153` 的错误立即停；⑤ 每步前 host FLR+vmup，失败 stock boot 恢复。
+- **结论**：本卡不做 FSP 消息 fuzz；C13 等牺牲卡。若还要 fuzz，选 **C3/FMC 结构字段**（VM-only、boot 失败、无 FSP 持久状态），每次一个字段，失败 stock/FLR 恢复。SR pre-save 受控页变体价值低，不做。
