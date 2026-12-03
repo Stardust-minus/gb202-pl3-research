@@ -26,16 +26,18 @@ could reach enforce bounds on every host-controlled field we tried. The full
 negative result and evidence are in [`docs/lab-log.md`](docs/lab-log.md) and
 [`docs/results.md`](docs/results.md).
 
-Three direct-PL3 surfaces remain unexhausted: the **suspend/resume radix3 page
-table** (the descriptor HMAC does not cover the PTE contents, and PTE
-redirection was never tested), the **radix3 ELF/manifest structural parsing**
-sweep (C3), and **FSP message-parser fuzzing** (C13). A supplementary pass
-(2026-12-03) also found host-reachable FSP command surfaces the production
-driver never uses — FBDMA (`NVDM 0x22`) plus OFA falcon DMA, PRC knobs over
-MNOC, and INFOROM `0x17` — but none is known to reach FEAT. FBDMA/OFA was
-tested on GB202 and is closed (`0x22` times out; `0x8443c0`/`0x84412c` read
-`0xbadf4100`); PRC knob reads work, but the knob set has no rate/feature
-knob. See [`docs/open-items.md`](docs/open-items.md).
+The 2026-12-03 supplementary pass tested the remaining cheap surfaces. **C3
+is closed for structural pre-auth parsing**: `e_phoff`, the `rm.elf` manifest
+offset and the manifest size all draw the same `0xaff` info `0xb` as a byte
+flip, so the GSP-RM image is authenticated before its structure is used. The
+**SR radix3 page table** accepts a PTE swap made before the GSP save, but a
+swap made after the save is rejected by the FMC with `0xa73`; the simple
+post-save redirect is closed, leaving only a pre-save controlled-page variant.
+The WprMeta **crash queue** stays zero on an FMC error, and **FBDMA/OFA** is
+closed (`0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`). PRC knob
+reads work over MNOC, but the knob set has no rate/feature knob. **C13 FSP
+message-parser fuzzing remains untested and risk-gated** (estimated P(card
+needs a power cycle) 10–25%). See [`docs/open-items.md`](docs/open-items.md).
 
 ## What this adds over bf16
 

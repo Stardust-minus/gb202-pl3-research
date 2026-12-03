@@ -195,3 +195,12 @@ additionally requires a sacrificial card or a power-cycle window.
 gate is enforced by the FSP/fused-key chain, by FMC parser bounds, and by the
 WPR2/EMEM/DMA firewalls. The remaining experiments are low-probability
 parser-fuzz surfaces, not a hidden functional path.
+
+## Supplementary conclusion (2026-12-03)
+
+The cheap direct-PL3 candidates are now closed: C3 structural pre-auth parsing
+is falsified for the tested fields (`0xaff`), the simple SR post-save PTE
+redirect returns `0xa73`, the FMC crash queue is not populated, and FBDMA/OFA
+is unsupported. Remaining: C13 (risk-gated), a pre-save controlled-page SR
+variant (low value), `gspRmDescOffset` (1–3%), 620 FMC ABI (low), and the 615
+devinit override (open-driver stub; ~1–2%).
