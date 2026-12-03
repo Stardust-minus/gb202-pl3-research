@@ -939,3 +939,9 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **结果**：`crashq sz=0x1000`，前 32 字节全 0；FMC 错误没有写 crash report，也没有 fault PC/状态泄漏。GSP-RM 的 crashcat 队列是另一条（PL2）。
 - **结论**：crash queue PA 的“FMC 状态泄漏”阴性；unvalidated GPU→host write 未测，但不通 FEAT。该 open item 关闭。
 - **日志**：`logs/595/dmesg_crashq1.log`；patch `tools/driver-patches/apply/patch595_crashq.py`。
+
+## 2026-12-03（补30）：615 devinit override 复核——open 驱动 `gpuReadVbiosOverrideRegkeys` 是 NOT_SUPPORTED stub
+
+- 615 源 `src/nvidia/generated/g_gpu_nvoc.h:5922` 的 `gpuReadVbiosOverrideRegkeys` 直接 `return NV_ERR_NOT_SUPPORTED`；`gsp_init_args.h:108` 的 `vbiosOverrideArgs{pa,size}` 在 open 源中没有调用者/populator；`RMDevinitBySecureBoot` 只在 `nvrm_registry.h` 有字符串，`RMExecuteDevinitOnPmu`/`RmDevinitDmaUseSPA`/`RmDisableFbflcnDevinitBoot` 在 GSP-RM 字符串里（PL2 解析，host 无 buffer 面）。
+- 含义：open 栈无法把 host vBIOS buffer 塞进 `vbiosOverrideArgs`；615 devinit-override 候选从 open-driver 角度基本不可达。要实现需自己补 stub（分配 sysmem + 读 registry image + 设 PA/size），且 GSP-RM/PMU 的 devinit 仍会 HS 鉴权；成功概率从 3–6% 下调到 ~1–2%，成本 1–2 周。
+- 结论：615 devinit 不作为下一步；除非有 proprietary `nv-kernel.o` 的对应实现/可复现的 registry 格式。

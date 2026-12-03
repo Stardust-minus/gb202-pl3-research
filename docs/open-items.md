@@ -222,15 +222,19 @@ the known consumer is at most GSP-RM, so the remaining value is low.
   HMAC; if the FMC restore consumes them, it is an integrity bypass. Likely
   PL2-bound.
 - 620 `flags` / `SEC2_UCODE_SIDE_LOAD`: PL2 (1–3%).
+- 615 `RMExecuteDevinitOnPmu` / `vbiosOverrideArgs`: the open 615 source's
+  `gpuReadVbiosOverrideRegkeys` is a `NOT_SUPPORTED` stub and
+  `vbiosOverrideArgs` has no populator, so the host-buffer path is
+  unavailable in the open driver. Implementing it is 1–2 weeks and the
+  devinit authentication remains; probability drops to ~1–2%.
 - Host UEFI variables: host side, does not reach FEAT (2–4%).
 
 ## What would change the conclusion
 
-- A structural ELF/manifest mutation that faults before `0xaff` → C3 becomes
-  a concrete PL3 parser bug hunt.
-- A crash-queue report that leaks FMC text/state → static analysis of the
-  FMC becomes possible.
+- A structural ELF/manifest field outside the tested set that faults before
+  `0xaff` (the tested fields are all auth-first).
 - A clean FSP parser crash that is recoverable with FLR + reload → C13 can be
   fuzzed without a power cycle.
-- Any new error code from `gspRmDescOffset` / `frtsSysmemSize` → map that
-  parser branch before running more variants.
+- A new error code from `gspRmDescOffset` or the valid-offset COT
+  `frtsSysmemSize` path → map that parser branch before running more
+  variants.
