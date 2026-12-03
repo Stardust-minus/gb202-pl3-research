@@ -66,6 +66,12 @@ response (clean `P63` boot).
 - `prc-sweep-2026-12-03.txt` — NVIDIA gpu-admin-tools PRC knob sweep over
   FSP MNOC on GB202/580.173.02 (clean boot), plus the FBDMA/OFA negative
   result (`0x22` timeout; `0x8443c0`/`0x84412c` = `0xbadf4100`).
+- `prc-sweep-full-2026-12-03.txt` — C13-lite full 16-bit PRC knob-ID read
+  sweep on GB202/595 (pre-driver): 0–43 valid, 44–65535 `0x1e3`; no hidden
+  knob.
+- `inforom-read-2026-12-03.txt` — C13-lite read-only InfoROM tag probe
+  (BRD/OBD/OEM/IMG/RPR readable; `0x9f` absent tags; offset ignored; IMG
+  version/devinit-like blob; no write sent).
 
 ## misc/
 

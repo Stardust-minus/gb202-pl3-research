@@ -122,7 +122,16 @@ Bench and stacks: see [`bench-setup.md`](bench-setup.md).
 - CAPS: only subcommand `0x20` answers
   (`c0000000 1510de7e 00000001 00000016 00000000 00000020`); other subs are
   `0x153`.
-- ROMREAD: silent. INFOROM: `0xc2` for the object tags tried.
+- ROMREAD: silent. INFOROM with the old framing: `0xc2`; with the
+  gpu-admin-tools framing it reads (see below).
+- INFOROM reads work with the gpu-admin-tools framing (subtype `0x03`,
+  `0xFF`, 3-byte object name, 16-bit size/offset): BRD, OBD, OEM, IMG and
+  RPR answer; the other known tags return `0x9f` and ROM `0x10f`. Reads are
+  capped at 0x1000 bytes (MNOC packet) and the offset field is ignored. The
+  IMG object carries the card's InfoROM image version `G005.0000.98.01` and
+  a devinit-like blob, but Blackwell has no devinit stage and the live
+  InfoROM role is persistent PRC storage, so this is not a code path. No
+  write or recreate command was sent.
 - HULK: error; FW_UPDATE, TNVL: no answer; FSP_GSP_COMM (`0x21`), RM_RPC
   (`0x25`) and GMCAPI (`0x26`): silent.
 - The 615 DMEM-log command (`0x06`) times out even with the CMS2 log path
@@ -190,7 +199,7 @@ conclusion.
 | SR radix3 PTE tampering | PARTIAL | Pre-save swap accepted; post-save swap rejected with FMC `0xa73`; simple redirect closed. |
 | FBDMA (`0x22`) + OFA DMA | — | tested | 2026-12-03: `0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`; closed. |
 | PRC/MNOC knob surface | 1–3% | write untested | Reads work on GB202 (0–43 answer; 44–47 `0x1e3`); no rate knob; writes are persistent-state risk. |
-| INFOROM `0x17` | 1–3% | hours | Correct framing; read-only first; writes are a bricking risk. |
+| INFOROM `0x17` | READ-ONLY DONE | tested | Reads work (BRD/OBD/OEM/IMG/RPR; ≤0x1000/read; offset ignored); IMG is the InfoROM image version + a devinit-like blob, not a Blackwell code path; writes = persistent PRC state, excluded. |
 | 620 flags / SEC2 side-load | 1–3% | days | PL2. |
 | UEFI variables | 2–4% | 1 day | Host side; does not reach FEAT. |
 

@@ -45,6 +45,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | SR/C3 probes (2026-12-03) | SR radix3 PTE; C3 `rm.elf` structure | pre-save PTE swap accepted; post-save swap rejected with `0xa73`; `e_phoff` mutation `0xaff` |
 | C3 manifest / COT (2026-12-03) | `rm.elf` manifest offset/size; COT `frtsSysmemSize` | manifest mutations `0xaff` (auth-first); size `0x200000` with offset 0 accepted/ignored |
 | Desc offset / bootloader size (2026-12-03) | `gspRmDescOffset` alignment; `sizeOfBootloader` boundary | `+0x4/+0x100/+0xf00/+0xf80` all boot; bootloader limit ≈179.5 MiB, `0x836` above |
+| C13-lite read-only (2026-12-03) | PRC 16-bit knob space; InfoROM reads | 0–43 valid / 44–65535 `0x1e3`; BRD/OBD/OEM/IMG/RPR readable; no hidden rate knob |
 
 ## Surface status
 
@@ -68,7 +69,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | 620 stack | CLOSED(−) | FSP/GSP ROM immutable |
 | 580 WprMeta/ACR matrix | CLOSED(−) | No missing bounds |
 | C20 container race | CLOSED(−) | Atomic verification/consumption |
-| C13 FSP parser fuzz | UNTESTED (risk-gated) | P(success) 2–4%, P(card needs power cycle) 10–25%; needs sacrificial card |
+| C13 FSP parser fuzz | UNTESTED (risk-gated) | Read-only PRC/INFOROM subset done (2026-12-03); write/malformed campaign still gated: P(success) 2–4%, P(card needs power cycle) 10–25% |
 | C3 radix3 ELF/manifest structure | CLOSED(−) | `e_phoff`, manifest offset and manifest size all `0xaff`; auth-first |
 | Crash queue PA | CLOSED(−) | FMC error `0x824`; crash queue 0x1000 B all zero; not a FEAT path |
 | `gspRmDescOffset` page crossing | CLOSED(−) | Unaligned and page-crossing offsets all boot; no alignment check |
@@ -76,8 +77,8 @@ a path; **UNTESTED**; **PARTIAL**.
 | `sizeOfBootloader` boundary | MAPPED(−) | ≤179 MiB → `0xaff`; ≥179.5 MiB → `0x836`; boundary in (`0xB300000`, `0xB380000`) |
 | SR radix3 PTE tampering | UNTESTED | Descriptor HMAC does not cover the page table; 4–7% |
 | FBDMA (`0x22`) + OFA DMA | CLOSED(−) | `0x22` timeout; `0x8443c0`/`0x84412c` = `0xbadf4100` |
-| PRC/MNOC knob surface | PARTIAL | Knobs 0–43 answer; 44–47 `0x1e3`; no rate knob; writes untested |
-| INFOROM `0x17` | UNTESTED | Correct framing; read-only first; 1–3% |
+| PRC/MNOC knob surface | CLOSED (read) | Full 16-bit space: 0–43 valid, 44–65535 `0x1e3`; no rate knob; writes = persistent state |
+| INFOROM `0x17` | READ-ONLY DONE | BRD/OBD/OEM/IMG/RPR read; IMG = InfoROM version + devinit-like; offset ignored; writes excluded |
 | 620 flags / SEC2 side-load | UNTESTED | PL2; 1–3% |
 | UEFI variables | UNTESTED | Host side; 2–4% |
 

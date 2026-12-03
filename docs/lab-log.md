@@ -976,3 +976,18 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **边界**：`(0xB300000, 0xB380000)` 之间（约 179–179.5 MiB）。公开记录的"256 MiB 触发 0x836"只是该值的上界；真实上限更低。
 - **注意**：该阈值是否依赖 `sysmemAddrOfBootloader`（end-address 检查）未区分；若为地址相关，换 boot/换卡阈值会漂移。价值低，未继续。
 - **日志**：`logs/595/bootloader-size-sweep-2026-12-03.txt`（含逐次 dmesg 关键行）。
+
+## 2026-12-03（补33）：C13-lite 只读 campaign——PRC 全 ID 空间关闭；INFOROM 读打通
+
+### PRC（关闭）
+- **方法**：cleanboot（pre-driver、无 nvidia 模块），gpu-admin-tools over MNOC port 0（`0x8f1e00`），NVDM `0x13` read `0x0c`；每个 ID 一条 well-formed 读；无写。
+- **结果**：ID 0–43 有值（CCD/CCM=0、`BAR0_DECOUPLER`=0、ALLOW_INB 5/7/9/35=1、`FORCE_RESET_COUPLING`=1、41=1 等）；ID 44–65535 全部 `0x1e3`（invalid knob）。全程 0 timeout、0 非预期错误。0–255 共 0.3 s，256–65535 共 77.6 s。
+- **结论**：16-bit knob ID 空间内没有隐藏 knob/rate knob。PRC 只读面关闭；写/持久化仍按补27 的"绝不做"。
+
+### INFOROM（只读打通；写不碰）
+- **方法**：同一 cleanboot，NVDM `0x17`，gpu-admin-tools 的 framing：subtype `0x03`、`0xFF`、3 字节对象名、16-bit size、16-bit offset。之前的 `0xc2` 是 framing/对象不匹配；正确 framing 下读通。
+- **结果**：BRD/OBD/OEM/IMG/RPR 可读；其余 tag（APP/BBX/DEM/ECC/NEN/NVL/OMS/PPO/RRL/SEN/ULF）`0x9f`（对象不存在），ROM `0x10f`。对象头：`BRD`+0x03 size 0x15000、`OBD`+0x02 0xe001、`OEM`+0x01 0x20000、`IMG`+0x01 0x4000 + 版本串 `G005.0000.98.01`（与 nvidia-smi 的 InfoROM Image Version 一致）、`RPR`+0x02 0x101c010。
+- **行为**：size 被遵守（4/8/0x10/0x40/0x100/0x1000 均按字节返回），受 MNOC 4160 B 包限制最大 0x1000/次；**offset 被忽略**（0x4/0x10/0x100/0x800/0x1000 均从对象头返回），所以每个对象只能读前 0x1000。size=0 返回空成功。
+- **IMG 内容**：前 0x1000 含 devinit 风格脚本名（init/mclk/temp/pafl）和 RISC-V 指令。但 nova-core FSP 文档明确 Hopper/Blackwell 没有 FWSEC-FRTS/devinit 阶段；prior report 也把 devinit 放在不可变 VBIOS ROM。InfoROM 的活作用按 nova 文档是 **PRC 持久 knob 存储**。因此这不是 PL3 devinit 注入路径；INFOROM 写等价于 PRC 持久化（补27 已列为绝不做）。
+- **未发送任何写/重建子命令**；原始对象字节未入库（固件数据不重分发）。
+- **日志**：`logs/prc-sweep-full-2026-12-03.txt`、`logs/inforom-read-2026-12-03.txt`。

@@ -43,8 +43,13 @@ closed: `gspRmDescOffset` accepts unaligned and page-crossing addresses
 this stack is ≈179.5 MiB (`0x836` above it), not 256 MiB. The bench also hit
 a BAR0-dead state after an unclean GSP shutdown; it was recovered without a
 power cycle by removing the device and letting the kernel rescan and
-re-program its BARs ([`docs/bench-setup.md`](docs/bench-setup.md)). See
-[`docs/open-items.md`](docs/open-items.md).
+re-program its BARs ([`docs/bench-setup.md`](docs/bench-setup.md)). A
+bounded **C13-lite read-only pass** then closed the PRC knob space (0–43
+valid, 44–65535 `0x1e3`; no rate knob) and opened the InfoROM read service
+(BRD/OBD/OEM/IMG/RPR; ≤0x1000 per read, offset ignored). The IMG object is
+the InfoROM image (`G005.0000.98.01`) with a devinit-like blob, but
+Blackwell has no devinit stage and the live InfoROM role is persistent PRC
+state; no write was sent. See [`docs/open-items.md`](docs/open-items.md).
 
 ## What this adds over bf16
 

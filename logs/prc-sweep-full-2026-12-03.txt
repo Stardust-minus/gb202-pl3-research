@@ -1,0 +1,26 @@
+C13-lite Phase A: full PRC knob-ID read sweep (GB202, 595.99.02 FSP)
+Bench: cleanboot, no nvidia driver; 9p share /mnt/hostnv/gpu-admin-tools
+Transport: MNOC port 0 (0x8f1e00), NVDM 0x13, read sub-command 0x0c
+Runner: /root/nv/prc_read_sweep.py (read-only; one well-formed read per ID)
+
+Result: IDs 0..43 return values; IDs 44..65535 return FSP error 0x1e3
+("invalid knob"). No timeout, no non-invalid FSP error, no response-size
+mismatch. The 16-bit knob-ID space is fully enumerated and contains no
+hidden knob: the set has no rate/feature knob, matching the earlier 0..47
+sweep.
+
+Values 0..43 (0x-hex):
+0:0 1:1 2:1 3:1 4:1 5:1 6:0 7:1 8:0 9:1 10:0 11:1 12:1 13:1 14:1
+15:1 16:1 17:1 18:1 19:1 20:1 21:1 22:1 23:1 24:1 25:1 26:1 27:1
+28:1 29:1 30:1 31:1 32:1 33:1 34:1 35:1 36:1 37:0 38:0 39:0 40:0
+41:1 42:0 43:1
+
+Named knobs (from gpu-admin-tools): 5 CCD_ALLOW_INB, 6 CCD, 7 CCM_ALLOW_INB,
+8 CCM, 9 BAR0_DECOUPLER_ALLOW_INB, 10 BAR0_DECOUPLER, 35
+FORCE_RESET_COUPLING_ALLOW_INB, 41 vGPU mode, 45 PPCIE, 47 CECA.
+So CCD/CCM and BAR0_DECOUPLER are 0; the ALLOW_INB knobs are 1;
+FORCE_RESET_COUPLING and vGPU mode are 1.
+
+Counts:
+- 0x0000..0x00ff: 44 values, 212 invalid, 0.3 s
+- 0x0100..0xffff: 0 values, 65280 invalid, 77.6 s

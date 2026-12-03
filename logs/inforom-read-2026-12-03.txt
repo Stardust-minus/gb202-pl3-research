@@ -1,0 +1,40 @@
+C13-lite Phase B: read-only InfoROM object reads (GB202, 595.99.02 FSP)
+Bench: cleanboot, no nvidia driver; 9p share /mnt/hostnv/gpu-admin-tools
+Transport: MNOC port 0 (0x8f1e00), NVDM 0x17
+Framing: gpu-admin-tools inforom_read(): subtype 0x03, 0xFF, 3-byte object
+name, 16-bit size, 16-bit offset. The earlier 0xc2 result came from a
+different framing; this framing is accepted.
+
+Tag probe (size 0x10, offset 0):
+  BRD  OK      OBD  OK      OEM  OK      IMG  OK      RPR  OK
+  APP  0x9f    BBX  0x9f    DEM  0x9f    ECC  0x9f    NEN  0x9f
+  NVL  0x9f    OMS  0x9f    PPO  0x9f    RRL  0x9f    SEN  0x9f
+  ULF  0x9f    ROM  0x10f
+0x9f behaves like "object not present"; 0x10f comes from the ROM tag.
+
+Object headers seen (first dwords, little-endian; the fourth byte of the
+first dword is the tag's version byte):
+  BRD: "BRD"+0x03, second dword 0x00015000
+  OBD: "OBD"+0x02, second dword 0x0000e001
+  OEM: "OEM"+0x01, second dword 0x00020000
+  IMG: "IMG"+0x01, second dword 0x00004000, version string "G005.0000.98.01"
+  RPR: "RPR"+0x02, second dword 0x0101c010
+
+IMG object: the version matches the card's reported InfoROM Image Version
+(G005.0000.98.01). The first 0x1000 bytes also contain devinit-style script
+names (init, mclk, temp, pafl) and RISC-V instruction encodings. This does
+not make it a Blackwell devinit input: the nova-core FSP documentation says
+Hopper/Blackwell has no FWSEC-FRTS/devinit stage, and the prior devinit
+report places devinit in the immutable VBIOS ROM, not in InfoROM. The live
+InfoROM role documented by nova is persistent PRC knob storage. No raw
+object bytes are stored in this repository.
+
+Read behaviour:
+- Size is honoured (4/8/0x10/0x40/0x100/0x1000 bytes returned as the same
+  number of dwords), capped by the 4160-byte MNOC packet at 0x1000 bytes.
+- Offset is ignored by the service: offsets 0x4, 0x10, 0x100, 0x800 and
+  0x1000 all return the object from its start (identical data), so only the
+  first 0x1000 bytes of each object are reachable with this command.
+- Size 0 returns an empty success; size 4 returns one dword.
+
+No write, recreate or other state-changing sub-command was sent.

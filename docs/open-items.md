@@ -82,6 +82,15 @@ size, and offset. Our earlier `0xc2` may have been a format/object error.
 InfoROM is a persistent configuration store; read-only enumeration is safe,
 writes are a bricking risk and have no known FEAT path.
 
+**Result (2026-12-03).** Read-only works with that framing: BRD, OBD, OEM,
+IMG and RPR answer; the other known tags return `0x9f` and ROM `0x10f`.
+Reads are capped at 0x1000 bytes (MNOC packet) and the offset field is
+ignored. IMG carries the card's InfoROM image version (`G005.0000.98.01`)
+plus a devinit-like blob; Blackwell has no devinit stage and the live
+InfoROM role is persistent PRC storage, so this is not a PL3 code path. No
+write or recreate command was sent; the write path is the same
+persistent-state risk class as PRC knob writes (see lab-log `补27`).
+
 ### Public-state corrections (2026-11-28)
 
 - Prod/debug FMC collapse is family- and version-gated: GB202 at 595.x differs
