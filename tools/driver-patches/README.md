@@ -37,8 +37,9 @@ The patches add, depending on version:
 `apply/` contains the scripts used to produce these edits incrementally. They
 are historical; some assume the harness already exists. The `.patch` files are
 the authoritative record. The 2026-12-03 SR hooks are
-`apply/patch595_srpte.py` (pre-save PTE swap) and
-`apply/patch595_srresume.py` (resume-time PTE read/swap).
+`apply/patch595_srpte.py` (pre-save PTE swap),
+`apply/patch595_srresume.py` (resume-time PTE read/swap) and
+`apply/patch595_crashq.py` (crash-queue dump on FMC error).
 
 ## Warning
 

@@ -185,6 +185,13 @@ that helps the C3 sweep) or an unvalidated GPU→host write primitive. It is
 not a FEAT path by itself: the FMC's DMA targets sysmem, not the register
 aperture.
 
+**Result (2026-12-03, 595.99.02).** Triggering an FMC error
+(`gspRmDescSize=0x2000`, error `0x824`) with the driver's crashcat queue
+(0x1000 B) shows the queue **all zero** at the error print; the FMC does not
+populate it. The GSP-RM crashcat queue is separate (PL2). The FMC
+state/fault-PC leak is negative; the unvalidated-write variant remains
+untested but is not a FEAT path.
+
 ## `gspRmDescOffset` page crossing (1–3%)
 
 `gspRmDescSize` is checked to be exactly 0x100, but the offset was never

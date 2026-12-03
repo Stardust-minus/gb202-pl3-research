@@ -932,3 +932,10 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - **COT frtsSysmemSize**：580 源码加 `case 8`（`BF16_COT_VARY=8`，`BF16_COT_VALUE=0x200000`）；`BF16FrtsSys=1` 传入但 580 源无 sysmem FRTS 分配（日志 `frtsS{off=0x0 sz=200000}`）。FSP 接受 COT（`SEND_DONE st=0`），GSP-RM `P63 ready`——**offset=0 时 FSP 忽略非零 size，不做 sysmem staging**。595 的有效 offset（`BF16FrtsSys=1`）未再跑 size override；消费者至多 GSP-RM，价值低。
 - **构建坑**：580 `make modules` 首次 modpost 报 `kgsp*_GH100 undefined`（stale `kernel_gsp_gh100.c` object；只删 kernel-open 对象不够），`touch kernel_gsp_gh100.c` 后重链成功。580 源现在 `BF16_COT_VARY=8/0x200000`；后续 stock 580 测试前要改回/重编。
 - **日志**：`logs/595/dmesg_c3_mf1.log`、`dmesg_c3_mf2.log`；`logs/wpr580/dmesg_cot8a.log`。
+
+## 2026-12-03（补29）：WprMeta crash queue PA——FMC 错误不写 crashq；阴性
+
+- **方法**：595 `kgspFmcReportErrorCode_GH100` 增加 crashq dump：`staticCast(pKernelGsp, KernelCrashCatEngine)` + `kcrashcatEngineGetQueueMemDesc`，FMC 错误时 map 0x40 字节打印；`BF16WprCase=20;BF16WprValLo=0x2000;BF16WprOnce=1` 触发 FMC error 0x824。
+- **结果**：`crashq sz=0x1000`，前 32 字节全 0；FMC 错误没有写 crash report，也没有 fault PC/状态泄漏。GSP-RM 的 crashcat 队列是另一条（PL2）。
+- **结论**：crash queue PA 的“FMC 状态泄漏”阴性；unvalidated GPU→host write 未测，但不通 FEAT。该 open item 关闭。
+- **日志**：`logs/595/dmesg_crashq1.log`；patch `tools/driver-patches/apply/patch595_crashq.py`。

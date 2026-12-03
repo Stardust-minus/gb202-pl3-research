@@ -69,7 +69,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | C20 container race | CLOSED(−) | Atomic verification/consumption |
 | C13 FSP parser fuzz | UNTESTED (risk-gated) | P(success) 2–4%, P(card needs power cycle) 10–25%; needs sacrificial card |
 | C3 radix3 ELF/manifest structure | CLOSED(−) | `e_phoff`, manifest offset and manifest size all `0xaff`; auth-first |
-| Crash queue PA | UNTESTED | `sysmemAddrOfCrashReportQueue`; 2–4% |
+| Crash queue PA | CLOSED(−) | FMC error `0x824`; crash queue 0x1000 B all zero; not a FEAT path |
 | `gspRmDescOffset` page crossing | UNTESTED | 1–3% |
 | COT `frtsSysmemSize` | PARTIAL | `size=0x200000` with `offset=0` accepted; valid-offset path untested |
 | `sizeOfBootloader` boundary | PARTIAL | 0x100000 → `0xb`; 16–256 MiB not swept |

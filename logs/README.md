@@ -41,8 +41,9 @@ SR/C3 probes are `dmesg_srpte1.log` (pre-save PTE swap, resume succeeds),
 `dmesg_srres2.log` (resume print-only control), `dmesg_srres1.log`
 (resume-time swap, FMC `0xa73`), `dmesg_flip1.log` (`rm.elf` byte flip,
 `0xaff`), `dmesg_phoff80.log` (`e_phoff` mutation, `0xaff`),
-`dmesg_c3_mf1.log` (manifest `rm.elf` offset mutation, `0xaff`) and
-`dmesg_c3_mf2.log` (manifest `rm.elf` size mutation, `0xaff`).
+`dmesg_c3_mf1.log` (manifest `rm.elf` offset mutation, `0xaff`),
+`dmesg_c3_mf2.log` (manifest `rm.elf` size mutation, `0xaff`) and
+`dmesg_crashq1.log` (FMC error `0x824`; crash queue dump all zero).
 
 ## 615/
 
