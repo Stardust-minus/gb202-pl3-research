@@ -62,11 +62,18 @@ Bench and stacks: see [`bench-setup.md`](bench-setup.md).
 
 - Resume re-verifies the COT hash and fails with `0x377` when the hash is
   changed.
-- `GspFwSRMeta` carries an HMAC over the descriptor plus hashes; free heap
-  chunks are excluded from `dataHash`, but no PL3 effect was reached from that
-  exclusion (the line is treated as PL2-bound).
+- `GspFwSRMeta` carries an HMAC over the descriptor plus `wprMetaHash`,
+  `heapFreeListHash`, and `dataHash`; free heap chunks are excluded from
+  `dataHash`. Descriptor tampering therefore fails, and the free-chunk
+  exclusion produced no PL3 effect (treated as PL2-bound).
+- **The radix3 page table is not covered by that HMAC**: it is host-built
+  plaintext in unprotected sysmem, and its 52,704 PTEs are redirection
+  targets for the resume restore. PTE tampering was not tested; it is a PL3
+  parser/copy surface (the FMC consumes the table) whose ceiling depends on
+  whether the FMC or GSP-RM performs the restore write. See
+  [`open-items.md`](open-items.md).
 - Resume COT unsigned fields hit an FMC semantic check (`0x89`).
-- Evidence: lab-log `补5`, `补6`; SR sections.
+- Evidence: lab-log `补5`, `补6`; SR sections; bf16 `specs/01_boot-chain.md`.
 
 ### 8. FMC container / COT authentication
 
@@ -161,7 +168,10 @@ conclusion.
 | `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |
 | COT `frtsSysmemSize` | 3–5% | 0.5 day | Only the fixed 1 MiB sysmem FRTS was run; the size is host-set and the FSP is the PL3 consumer. |
 | `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
-| SR free-chunk smuggling | 2–4% | 1–2 days | Free chunks are excluded from the HMAC; likely PL2-bound. |
+| SR radix3 PTE tampering | 4–7% | 1–2 days | The descriptor HMAC does not cover the page table; redirect restored pages. |
+| FBDMA (`0x22`) + OFA DMA | 3–6% | 0.5–1 day | New host DMA to vidmem; WPR2 access is the falsifier. |
+| PRC/MNOC knob surface | 1–3% | hours | Read-only knob enumeration; no rate knob; writes are persistent-state risk. |
+| INFOROM `0x17` | 1–3% | hours | Correct framing; read-only first; writes are a bricking risk. |
 | 620 flags / SEC2 side-load | 1–3% | days | PL2. |
 | UEFI variables | 2–4% | 1 day | Host side; does not reach FEAT. |
 

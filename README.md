@@ -26,10 +26,13 @@ could reach enforce bounds on every host-controlled field we tried. The full
 negative result and evidence are in [`docs/lab-log.md`](docs/lab-log.md) and
 [`docs/results.md`](docs/results.md).
 
-Two direct-PL3 surfaces remain unexhausted: **FSP message-parser fuzzing**
-(C13), which may leave the FSP in a state that needs a power cycle and was
-not run on the rented card; and the **radix3 ELF/manifest structural parsing**
-sweep (C3), a pre-auth parser surface that was never executed. See
+Three direct-PL3 surfaces remain unexhausted: the **suspend/resume radix3 page
+table** (the descriptor HMAC does not cover the PTE contents, and PTE
+redirection was never tested), the **radix3 ELF/manifest structural parsing**
+sweep (C3), and **FSP message-parser fuzzing** (C13). A supplementary pass
+(2026-12-03) also found host-reachable FSP command surfaces the production
+driver never uses — FBDMA (`NVDM 0x22`) plus OFA falcon DMA, PRC knobs over
+MNOC, and INFOROM `0x17` — but none is known to reach FEAT. See
 [`docs/open-items.md`](docs/open-items.md).
 
 ## What this adds over bf16

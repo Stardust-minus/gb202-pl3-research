@@ -15,7 +15,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | Second signature buffer | `BF16_SIGBUF` allocation/pointer experiments | Pointer, allocation size and segment position are all host-set; no extra boundary assumption; CLOSED(−) |
 | Radix3 TOCTOU (2026-12-03/04) | Byte-flip race on the GSP-RM radix3 image | Auth window hit at ~136 ms; execution copy is earlier; host-reachable flips cannot change the executed image; CLOSED(−) |
 | FMC container race (early) | COT/container timing, dirty states | Establish the FMC boot timeline, FSP error codes and recovery requirements |
-| SR / resume (C01 line) | SRMeta, radix3 state, plaintext-image route | SR re-verifies hashes; SRMeta HMAC; WPR2 not host-writable; CLOSED(−) |
+| SR / resume (C01 line) | SRMeta, radix3 state, plaintext-image route | SR re-verifies hashes; SRMeta HMAC; radix3 PTE contents untested; WPR2 not host-writable; PARTIAL |
 | WPR2 direct touch (L0) | Host reads/writes of WPR2 and boot region | `0xBAD0AC00` fill; arm/teardown model; no load window; CLOSED(−) |
 | 补2 | Resume COT re-verification; build pitfalls | FMC re-verifies on resume; Kbuild truncation pitfall documented |
 | 补3 | Strategy review | Ranked the remaining surfaces and their probabilities |
@@ -41,6 +41,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | 补23 | 580 WprMeta/ACR matrix | All bounds present; the older FMC is not looser; CLOSED(−) |
 | 补24 | C20 clean-state scan | No post-hash/pre-consume window; final PL3 software surface closed |
 | Conclusion | Final assessment | No reachable PL3 write path; C13 remains untested (needs sacrificial card) |
+| Supplementary pass (2026-12-03) | NVIDIA gpu-admin-tools FSP surfaces; SR page table | FBDMA `0x22`/OFA DMA, PRC knobs over MNOC, INFOROM `0x17` identified; SR PTE redirection untested |
 
 ## Surface status
 
@@ -53,7 +54,7 @@ a path; **UNTESTED**; **PARTIAL**.
 | CC / SPDM | CLOSED(−) | `0x590` reads 0; SPDM timeout |
 | EMEM channel 4 | CLOSED(−) | PL0 `0xBADF5720`, PL2 `0xBADF5723` |
 | WPR2 host access | CLOSED(−) | `0xBAD0AC00` fill; no load window |
-| SR/resume | CLOSED(−) | COT re-verify; SRMeta HMAC |
+| SR/resume | PARTIAL | COT re-verify; SRMeta HMAC; radix3 PTE contents untested |
 | FMC container / COT | CLOSED(−) | `0x33`/`0x377`/`0x1db`; C20 no window |
 | WprMeta/ACR (580/595/615) | CLOSED(−) | Bounds on all tried fields; exact descSize 0x100 |
 | Cross-version FMC | CLOSED(−) | FSP accepts, version coupling fails |
@@ -70,7 +71,10 @@ a path; **UNTESTED**; **PARTIAL**.
 | `gspRmDescOffset` page crossing | UNTESTED | 1–3% |
 | COT `frtsSysmemSize` | UNTESTED | Size never varied; 3–5% |
 | `sizeOfBootloader` boundary | PARTIAL | 0x100000 → `0xb`; 16–256 MiB not swept |
-| SR free-chunk smuggling | UNTESTED | Free chunks excluded from HMAC; likely PL2 |
+| SR radix3 PTE tampering | UNTESTED | Descriptor HMAC does not cover the page table; 4–7% |
+| FBDMA (`0x22`) + OFA DMA | UNTESTED | New host DMA to vidmem; WPR2 access is the falsifier; 3–6% |
+| PRC/MNOC knob surface | UNTESTED | Read-only enumeration first; no rate knob; 1–3% |
+| INFOROM `0x17` | UNTESTED | Correct framing; read-only first; 1–3% |
 | 620 flags / SEC2 side-load | UNTESTED | PL2; 1–3% |
 | UEFI variables | UNTESTED | Host side; 2–4% |
 

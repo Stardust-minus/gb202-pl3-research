@@ -5,6 +5,74 @@ executed**, or only partially executed, before the project was closed on
 2026-12-03. They are recorded here so the negative result is not overstated:
 the closure covers the tested surfaces, not these.
 
+## 2026-12-03 supplementary pass
+
+A second pass over public sources — NVIDIA's `gpu-admin-tools`, the nova-core
+FSP/PRC documentation, and the November 2026 issue tracker — found three
+host-reachable FSP surfaces that the production driver never uses, and
+narrowed the earlier SR closure. None is known to reach FEAT; they are recorded
+here so the negative result is not overstated.
+
+### SR radix3 page table (supersedes the "SR free-chunk" framing)
+
+`GspFwSRMeta.internal[32]` carries an HMAC over the descriptor plus
+`wprMetaHash`, `heapFreeListHash`, and `dataHash` (free heap chunks are
+excluded). The descriptor's `sysmemAddrOfSuspendResumeData` and size are
+covered, but the **radix3 page table contents are host-built plaintext in
+unprotected sysmem and are not hashed**. On resume the FMC consumes both; a
+PTE redirection therefore does not invalidate the descriptor HMAC. The
+restore path's ceiling depends on whether the FMC or GSP-RM performs the
+write: FMC → PL3 (a possible code-injection target in WPR2), GSP-RM → PL2.
+This replaces the earlier "SR free-chunk smuggling" item, which only covered
+the dataHash exclusion.
+
+Experiment: stock suspend/resume control; then swap two PTEs that map
+same-content pages; then redirect one page; watch the resume. A failed resume
+hangs the guest and is recovered by host FLR + `vmup.sh` + stock boot.
+
+### FBDMA (`NVDM 0x22`) + OFA falcon DMA
+
+`gpu-admin-tools` sends FSP `0x22 [1]` to enable frame-buffer DMA on
+Hopper/Blackwell, then uses the OFA falcon at `0x844100` to read/write
+frame-buffer physical memory. On Hopper+ the transport is MNOC port 0 at
+`0x8f1e00` (4,160-byte packets), not the driver's EMEM channel. The support
+check reads `0x8443c0` (`0xbadf` high half = unsupported). The primitive is a
+host DMA to vidmem; if the WPR2 firewall does not block the OFA client, it
+could read FMC plaintext or patch the loaded FMC/GSP-RM image. A read of a
+non-sensitive vidmem page is the falsifier; a WPR2 read can trigger a security
+fault and must be treated as medium risk.
+
+### PRC (`NVDM 0x13`) over MNOC and the BAR0 firewall
+
+The nova-core docs define PRC as FSP knobs; `gpu-admin-tools` implements the
+wire format: MNOC port 0, NVDM `0x13`, read sub-command `0x0c`, write `0x0d`,
+flags at bits 8/9, knob ID at bits 16+, response value in the low 16 bits. The
+knob set is CC/PCIe configuration — `CCD/CCM` (6/8), `BAR0_DECOUPLER` (10),
+`PPCIE` (45), `CECA` (47), vGPU mode (41) — **no rate or feature knob**.
+Blackwell's `--query-bar0-firewall-mode` reads `0x590` bit 2; the setter
+writes knob 10. Issue #1442 reports PRC answering on a retail 5090 (knobs 6/8
+written, state surviving cleanup and a power cycle, stale WPR2), but shuttie
+issue #5 notes the 595 driver never sends PRC; it is a single private-harness
+data point. Read-only knob enumeration is the safe first step; knob writes and
+CC mode are persistent-state risks on the rented card.
+
+### INFOROM (`NVDM 0x17`)
+
+`gpu-admin-tools` uses a different framing than our earlier probes: subtype
+`0x03` read / `0x04` write / `0x05` recreate, `0xFF`, a 3-byte object name,
+size, and offset. Our earlier `0xc2` may have been a format/object error.
+InfoROM is a persistent configuration store; read-only enumeration is safe,
+writes are a bricking risk and have no known FEAT path.
+
+### Public-state corrections (2026-11-28)
+
+- Prod/debug FMC collapse is family- and version-gated: GB202 at 595.x differs
+  by 286,078 bytes; only 615/620 collapse. The debug ciphertext is not a
+  shortcut.
+- The 595 driver never sends PRC; the retail reply is #1442's private harness.
+- PMU `PMU_RISCV_EB` is Light Secure (PL2), signed, and fully encrypted; the
+  FEAT gate remains PL3-only.
+
 ## C3 — radix3 ELF/manifest structural sweep (4–7%)
 
 **Why it is interesting.** The GSP-RM radix3 image is built by the host from
