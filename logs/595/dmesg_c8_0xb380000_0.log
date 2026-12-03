@@ -1,0 +1,17 @@
+[    9.132703] nvidia: loading out-of-tree module taints kernel.
+[    9.132712] nvidia: module verification failed: signature and/or required key missing - tainting kernel
+[    9.175394] nvidia-nvlink: Nvlink Core is being initialized, major device number 239
+
+[    9.177971] nvidia 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[   11.779207] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (root@bf16vm)  Thu Dec  3 13:12:56 UTC 2026
+[   11.860776] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb380000 wm=1
+[   11.860782] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x126b84000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x126b85000 argt=2 carve=0x0/0
+[   11.860948] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8b2d2e2f0000
+[   11.909297] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   11.909301] NVRM: GPU0 kgspFmcReportErrorCode_GH100: BF16: crashq sz=0x1000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   11.909315] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: BOOTPARAMS regkeys=0 desc=0x126b84000 sz=100 target=1 bBoot=1 bInstSys=0 args=0x126b85000 argt=2 carve=0x0/0
+[   11.909423] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: FRTS probe launched thr=ffff8b2d2e2f2f80
+[   11.940992] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[   11.989442] NVRM: bf16_frts_fn: BF16: FRTS delayprobe skip (no memdesc)
+[   13.070476] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8b2d013d3c08 md=0
+BAR0 0014dc = 00000000

@@ -43,7 +43,11 @@ SR/C3 probes are `dmesg_srpte1.log` (pre-save PTE swap, resume succeeds),
 `0xaff`), `dmesg_phoff80.log` (`e_phoff` mutation, `0xaff`),
 `dmesg_c3_mf1.log` (manifest `rm.elf` offset mutation, `0xaff`),
 `dmesg_c3_mf2.log` (manifest `rm.elf` size mutation, `0xaff`) and
-`dmesg_crashq1.log` (FMC error `0x824`; crash queue dump all zero).
+`dmesg_crashq1.log` (FMC error `0x824`; crash queue dump all zero). The
+descriptor probes are `dmesg_c30_0x100_0.log`, `dmesg_c30_0xf00_0.log`,
+`dmesg_c30_0xf80_0.log`, `dmesg_c30_0x4_0.log` (all boot) and the
+`sizeOfBootloader` sweep `dmesg_c8_0x*.log` +
+`bootloader-size-sweep-2026-12-03.txt` (boundary between 179 and 179.5 MiB).
 
 ## 615/
 

@@ -945,3 +945,34 @@ radix3 缓冲；resume 时原样解密恢复并在入口执行——我们改的
 - 615 源 `src/nvidia/generated/g_gpu_nvoc.h:5922` 的 `gpuReadVbiosOverrideRegkeys` 直接 `return NV_ERR_NOT_SUPPORTED`；`gsp_init_args.h:108` 的 `vbiosOverrideArgs{pa,size}` 在 open 源中没有调用者/populator；`RMDevinitBySecureBoot` 只在 `nvrm_registry.h` 有字符串，`RMExecuteDevinitOnPmu`/`RmDevinitDmaUseSPA`/`RmDisableFbflcnDevinitBoot` 在 GSP-RM 字符串里（PL2 解析，host 无 buffer 面）。
 - 含义：open 栈无法把 host vBIOS buffer 塞进 `vbiosOverrideArgs`；615 devinit-override 候选从 open-driver 角度基本不可达。要实现需自己补 stub（分配 sysmem + 读 registry image + 设 PA/size），且 GSP-RM/PMU 的 devinit 仍会 HS 鉴权；成功概率从 3–6% 下调到 ~1–2%，成本 1–2 周。
 - 结论：615 devinit 不作为下一步；除非有 proprietary `nv-kernel.o` 的对应实现/可复现的 registry 格式。
+
+## 2026-12-03（补31）：台架"假死"事件与无需断电的恢复流程
+
+- **现象**：case 30（desc offset）最后一次成功启动后，下一次 VM 启动时 595 驱动 probe 直接报 `is not supported by open nvidia.ko because it does not include the required GPU System Processor (GSP)`；guest 内 BAR0 全 0；host 侧 VFIO mmap BAR0 在 FLR 后全 `0xbad0ac00`，PM reset 后全 0。此前同样的"杀 QEMU + unbind/reset + vmup"流程重复过几十次，未出现。
+- **诊断**：host 在 Secure Boot lockdown，`setpci`/resource0 被禁（`Lockdown: direct PCI access is restricted`）。改为直接 VFIO 映射物理 BAR0（`/dev/vfio/vfio` + group 13 + device fd + region 0）读取。`0xbad0ac00` 是 NVIDIA SYS PRI poison：`(val & 0xfff00000) == 0xbad00000`（615 源 `flcnretval.h` 的 `FLCN_BAR0_PRIV_PRI_ERROR_MASK/CODE`），31:8 = `0xBAD0AC`；public Maxwell 表只有 `0xBAD0B0`/`0xBAD001` 等，0xAC 是 Blackwell 未公开码。全 0 则是 BAR 未编程/decoupler 状态（`kern_fsp_gh100.c` 注释：BAR0 decoupler 清空前 CPU 读全 0）。
+- **无效尝试**：FLR（回到 poison）；PM D3hot→D0（变成 0）；`reset_subordinate`（kernel 的 SBR + save/restore，仍 poison）；移除声卡后 `reset_method=bus` + `reset`（SBR 确实发生，config BAR 被清 0，但 kernel 的 `pci_dev_restore` 没有生效）；VFIO config 写 0x10 只进 `vdev->vconfig`（`vfio_pci_config.c` 的虚拟 config），物理 BAR 仍 0。
+- **恢复步骤（有效，无需断电）**：
+  1. 解绑并 `remove` `0000:01:00.0` 与 `.1`；
+  2. 清 root port `0000:00:01.1` 的 driver_override，重绑 `pcieport`；
+  3. `echo 1 > /sys/bus/pci/rescan`，让 kernel 重新枚举并重新编程 BAR；
+  4. 重新绑 vfio-pci 后读 BAR0：`0x0=0x1b2000a1`（PMC_BOOT_0）、`0x823804=0x80842bcf`（FEAT_OVR_PLM）、`0xad00bc=0x11`（FSP ready）、`0x110100=0xbadf4100`（GSP target mask locked，未启 GSP 的正常值）。
+  - 关键点：**单做 SBR 不够，必须让 kernel 重新枚举/编程 BAR**。公开报告（forum 386790）的"only cold power cycle"在这台卡上可用 remove+rescan 恢复；恢复后基线 595 启动正常。
+- **预防**：此后每次杀 VM 前先在 guest `pkill -f /root/gpuopen; rmmod nvidia`（干净卸载 GSP-RM），再 kill QEMU；之后 8+ 次 VM 重启未再复发。注意 `rmmod` 前必须杀 gpuopen（否则 "Module in use"）。
+- **日志**：无独立 dmesg；命令序列和读数见本节与 `docs/bench-setup.md`。
+
+## 2026-12-03（补32）：`gspRmDescOffset` 无对齐/跨页要求；`sizeOfBootloader` 上限实测在 179.5 MiB 附近
+
+### `gspRmDescOffset`（case 30；关闭）
+
+- **方法**：595 `kgspSetupGspFmcArgs_GH100` 加 case 30：把 0x100 字节 WprMeta 复制到映射 VA + offset，`gspRmDescOffset = phys(base) + offset`；`offset + 0x100 > 0x1000` 时 `kgspAllocBootArgs_TU102` 把 memdesc 从 0x1000 改为 0x2000，保证跨页时两页都属于该分配。
+- **结果**：offset `0x100`、`0xf00`（页内最后 0x100 字节）、`0xf80`（跨 4K 页）、`0x4`（所有 64-bit 字段错位）全部正常启动（`frtsdiag rc=56`，无 FMC 错误）。
+- **结论**：FMC 对 `gspRmDescOffset` 没有 4K/8 字节对齐要求，跨页读也正常；没有新的解析分支或大小检查。该 open item 关闭（阴性）。
+- **日志**：`logs/595/dmesg_c30_0x100_0.log`、`dmesg_c30_0xf00_0.log`、`dmesg_c30_0xf80_0.log`、`dmesg_c30_0x4_0.log`。
+
+### `sizeOfBootloader` 边界（case 8）
+
+- **方法**：同一 595 harness，每次 boot 一个 4 KiB 对齐值。低于上限的值进入镜像认证并失败（`0xaff info 0xb`）；达到上限即 `0x836 info 0x0`（认证前拒绝）。
+- **结果**：64 / 128 / 160 / 176 / 178 / 179 MiB → `0xaff 0xb`；179.5 / 180 / 184 / 192 / 256 MiB、256 MiB−4K → `0x836 0x0`。
+- **边界**：`(0xB300000, 0xB380000)` 之间（约 179–179.5 MiB）。公开记录的"256 MiB 触发 0x836"只是该值的上界；真实上限更低。
+- **注意**：该阈值是否依赖 `sysmemAddrOfBootloader`（end-address 检查）未区分；若为地址相关，换 boot/换卡阈值会漂移。价值低，未继续。
+- **日志**：`logs/595/bootloader-size-sweep-2026-12-03.txt`（含逐次 dmesg 关键行）。

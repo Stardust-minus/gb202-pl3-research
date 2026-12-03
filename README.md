@@ -37,7 +37,14 @@ The WprMeta **crash queue** stays zero on an FMC error, and **FBDMA/OFA** is
 closed (`0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`). PRC knob
 reads work over MNOC, but the knob set has no rate/feature knob. **C13 FSP
 message-parser fuzzing remains untested and risk-gated** (estimated P(card
-needs a power cycle) 10–25%). See [`docs/open-items.md`](docs/open-items.md).
+needs a power cycle) 10–25%). The two remaining descriptor probes are also
+closed: `gspRmDescOffset` accepts unaligned and page-crossing addresses
+(`+0x4` and `+0xf80` both boot normally), and the `sizeOfBootloader` limit on
+this stack is ≈179.5 MiB (`0x836` above it), not 256 MiB. The bench also hit
+a BAR0-dead state after an unclean GSP shutdown; it was recovered without a
+power cycle by removing the device and letting the kernel rescan and
+re-program its BARs ([`docs/bench-setup.md`](docs/bench-setup.md)). See
+[`docs/open-items.md`](docs/open-items.md).
 
 ## What this adds over bf16
 

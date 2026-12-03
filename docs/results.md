@@ -100,6 +100,15 @@ Bench and stacks: see [`bench-setup.md`](bench-setup.md).
   `wprCarveout*`, `verified` are accepted or inert.
 - `gspRmDescSize` window: `0xF8`, `0x108`, `0x2000` all fail (`0x824` on
   595/615) → the FMC requires exactly `0x100`.
+- `gspRmDescOffset` accepts unaligned and page-crossing values: `+0x4`,
+  `+0x100`, `+0xf00`, and `+0xf80` with a two-page allocation all boot
+  normally (2026-12-03, 595; case 30). No alignment check and no
+  page-crossing penalty.
+- `sizeOfBootloader`: 4 KiB-aligned values up to 179 MiB reach image
+  authentication (`0xaff` info `0xb`); 179.5–256 MiB draw `0x836` info `0`
+  before authentication. The boundary is between `0xB300000` and `0xB380000`
+  with the stock `sysmemAddrOfBootloader` on this stack, well below the
+  "256 MiB" point reported by prior art.
 - `pmuReservedSize=0` is accepted by the FMC but fails later at the GSP-RM
   RPC (`NV_ERR_INVALID_ARGUMENT`, `0x62:0x40`) — a PL2 effect.
 - `bInstInSysMode=1` has no observable effect on GB202/595 (WPR2 registers
@@ -175,9 +184,9 @@ conclusion.
 | C13 FSP message-parser fuzz | ~2–4% | days | Risk-gated: P(card needs power cycle) ~10–25%, coefficient ~3–10; #1442 shows COT fuzzing can leave persistent PRC/WPR2 state. Read-only PRC only; needs a sacrificial card. |
 | C3 radix3 ELF/manifest structural sweep | CLOSED(−) | `e_phoff`, manifest offset and manifest size all auth-first (`0xaff` info 0xb); structural pre-auth parsing falsified. |
 | WprMeta crash queue PA | CLOSED(−) | FMC error `0x824`; crash queue 0x1000 B all zero at error; FMC does not write it. |
-| `gspRmDescOffset` page-crossing | 1–3% | hours | `descSize` is exactly 0x100, but an offset at page end was never tried. |
+| `gspRmDescOffset` page-crossing | CLOSED(−) | tested | Unaligned (`+0x4`, `+0x100`, `+0xf00`) and page-crossing (`+0xf80`, two-page allocation) offsets all boot; no alignment or crossing check. |
 | COT `frtsSysmemSize` | PARTIAL | `size=0x200000` with `offset=0` accepted/ignored; valid-offset path untested; 3–5% dropped. |
-| `sizeOfBootloader` boundary | low | hours | The 16–256 MiB boundary from prior art was not swept. |
+| `sizeOfBootloader` boundary | MAPPED(−) | tested | 4 KiB-aligned values ≤179 MiB reach auth (`0xaff`); ≥179.5 MiB draw `0x836` pre-auth; boundary in (`0xB300000`, `0xB380000`). Address dependence untested (low value). |
 | SR radix3 PTE tampering | PARTIAL | Pre-save swap accepted; post-save swap rejected with FMC `0xa73`; simple redirect closed. |
 | FBDMA (`0x22`) + OFA DMA | — | tested | 2026-12-03: `0x22` times out; `0x8443c0`/`0x84412c` read `0xbadf4100`; closed. |
 | PRC/MNOC knob surface | 1–3% | write untested | Reads work on GB202 (0–43 answer; 44–47 `0x1e3`); no rate knob; writes are persistent-state risk. |
@@ -202,5 +211,7 @@ The cheap direct-PL3 candidates are now closed: C3 structural pre-auth parsing
 is falsified for the tested fields (`0xaff`), the simple SR post-save PTE
 redirect returns `0xa73`, the FMC crash queue is not populated, and FBDMA/OFA
 is unsupported. Remaining: C13 (risk-gated), a pre-save controlled-page SR
-variant (low value), `gspRmDescOffset` (1–3%), 620 FMC ABI (low), and the 615
-devinit override (open-driver stub; ~1–2%).
+variant (low value), 620 FMC ABI (low), and the 615 devinit override
+(open-driver stub; ~1–2%). The last two descriptor probes are now mapped:
+`gspRmDescOffset` accepts unaligned and page-crossing addresses, and the
+`sizeOfBootloader` limit on this stack is ≈179.5 MiB (`0x836`), not 256 MiB.

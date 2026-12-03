@@ -1,0 +1,82 @@
+# sizeOfBootloader boundary sweep — 595.99.02, GB202 (10de:2b85)
+# Harness: BF16WprCase=8 (wm->sizeOfBootloader = value), one mutation per boot,
+# stock COT/image/WprMeta otherwise. Values are 4 KiB aligned.
+# 0x836 is refused before image authentication; aligned values below the
+# limit reach authentication and fail there (0xaff info 0xb).
+# Boundary: 0xB300000 (179 MiB) -> 0xaff; 0xB380000 (179.5 MiB) -> 0x836.
+#
+# value        size        FMC result
+0x04000000      64 MiB  0xaff 0xb
+0x08000000     128 MiB  0xaff 0xb
+0x0a000000     160 MiB  0xaff 0xb
+0x0b000000     176 MiB  0xaff 0xb
+0x0b200000     178 MiB  0xaff 0xb
+0x0b300000     179 MiB  0xaff 0xb
+0x0b380000   179.5 MiB  0x836 0x0
+0x0b400000     180 MiB  0x836 0x0
+0x0b800000     184 MiB  0x836 0x0
+0x0c000000     192 MiB  0x836 0x0
+0x0ffff000 255.996 MiB  0x836 0x0   (256 MiB - 4 KiB)
+0x10000000     256 MiB  0x836 0x0
+
+# Per-run key lines
+
+== logs/595/dmesg_c8_0x4000000_0.log
+[   11.892182] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0x4000000 wm=1
+[   12.196877] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   13.355743] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8906094ac008 md=0
+
+== logs/595/dmesg_c8_0x8000000_0.log
+[   12.123641] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0x8000000 wm=1
+[   12.574753] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   13.739020] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8a49479b4c08 md=0
+
+== logs/595/dmesg_c8_0xa000000_0.log
+[   11.942566] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xa000000 wm=1
+[   12.467784] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   13.629822] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8b3007525808 md=0
+
+== logs/595/dmesg_c8_0xb000000_0.log
+[   12.180004] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb000000 wm=1
+[   12.743393] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   13.904015] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8a554390c008 md=0
+
+== logs/595/dmesg_c8_0xb200000_0.log
+[   11.922993] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb200000 wm=1
+[   12.490049] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   13.651103] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8cbac2741408 md=0
+
+== logs/595/dmesg_c8_0xb300000_0.log
+[    9.855825] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb300000 wm=1
+[   10.426130] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0xaff, additional info=0xb
+[   11.583559] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8eec86c94008 md=0
+
+== logs/595/dmesg_c8_0xb380000_0.log
+[   11.860776] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb380000 wm=1
+[   11.909297] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   13.070476] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8b2d013d3c08 md=0
+
+== logs/595/dmesg_c8_0xb400000_0.log
+[   11.904131] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb400000 wm=1
+[   11.952595] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   13.110267] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8c3600e06808 md=0
+
+== logs/595/dmesg_c8_0xb800000_0.log
+[   11.900050] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xb800000 wm=1
+[   11.947456] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   13.106186] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8c6d86bfb008 md=0
+
+== logs/595/dmesg_c8_0xc000000_0.log
+[   11.919271] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xc000000 wm=1
+[   11.967686] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   13.128061] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8cb5876be808 md=0
+
+== logs/595/dmesg_c8_0xffff000_0.log
+[    9.909185] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0xffff000 wm=1
+[    9.957607] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   11.117061] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8c2b47dbb008 md=0
+
+== logs/595/dmesg_c8_0x10000000_0.log
+[   11.869405] NVRM: GPU0 kgspSetupGspFmcArgs_GH100: BF16: WPR RT case=8 val=0x10000000 wm=1
+[   11.917822] NVRM: GPU0 kgspFmcReportErrorCode_GH100: Fatal GSP-FMC Error: version=0x1, partition=0x1, error code=0x836, additional info=0x0
+[   13.077908] NVRM: GPU0 kgspBootstrap_GH100: BF16: frtsdiag rc=56 key=0 ksp=ffff8cfd87a38408 md=0

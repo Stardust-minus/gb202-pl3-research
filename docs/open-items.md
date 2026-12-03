@@ -192,12 +192,18 @@ populate it. The GSP-RM crashcat queue is separate (PL2). The FMC
 state/fault-PC leak is negative; the unvalidated-write variant remains
 untested but is not a FEAT path.
 
-## `gspRmDescOffset` page crossing (1–3%)
+## `gspRmDescOffset` page crossing (CLOSED, −)
 
 `gspRmDescSize` is checked to be exactly 0x100, but the offset was never
 varied. Put the 0x100-byte descriptor at `page_end - 0x80` (and other
 unaligned/page-crossing values) and see whether the FMC's read is a copy with
 a size bound, a per-field read, or a page-crossing DMA. Cheap.
+
+**Result (2026-12-03, 595.99.02).** Closed: offsets `+0x4`, `+0x100`,
+`+0xf00` and `+0xf80` (crossing a 4 KiB page, with a two-page allocation so
+both halves of the descriptor are host memory) all boot normally. The FMC has
+no alignment requirement and handles a page-crossing descriptor address; no
+new parser branch. See lab-log `补32`; logs `logs/595/dmesg_c30_*.log`.
 
 ## COT `frtsSysmemSize` (3–5%)
 
@@ -216,8 +222,11 @@ the known consumer is at most GSP-RM, so the remaining value is low.
 
 ## Lower-value residuals
 
-- `sizeOfBootloader` 16–256 MiB boundary (prior art saw 0x836 near the
-  boundary; our matrix only tried 0x100000 → `0xb`).
+- `sizeOfBootloader` boundary is now mapped on 595/GB202: 4 KiB-aligned
+  values up to 179 MiB reach authentication (`0xaff` info `0xb`), 179.5 MiB
+  and above draw `0x836` info `0` before authentication; the boundary is in
+  (`0xB300000`, `0xB380000`) with the stock `sysmemAddrOfBootloader`. Whether
+  the check is end-address-dependent is untested (low value).
 - SR free-chunk smuggling: free heap chunks are excluded from the SRMeta
   HMAC; if the FMC restore consumes them, it is an integrity bypass. Likely
   PL2-bound.
@@ -235,6 +244,5 @@ the known consumer is at most GSP-RM, so the remaining value is low.
   `0xaff` (the tested fields are all auth-first).
 - A clean FSP parser crash that is recoverable with FLR + reload → C13 can be
   fuzzed without a power cycle.
-- A new error code from `gspRmDescOffset` or the valid-offset COT
-  `frtsSysmemSize` path → map that parser branch before running more
-  variants.
+- A new error code from the valid-offset COT `frtsSysmemSize` path → map
+  that parser branch before running more variants.
